@@ -103,7 +103,6 @@ theme = "catppuccin_mocha"
 
 [editor]
 continue-comments = false
-default-yank-register = "+"
 cursorline = true
 true-color = true
 color-modes = true
@@ -142,6 +141,16 @@ enable = true
 "F2"  = ":toggle mouse"
 "F4"  = "toggle_comments"
 "F5"  = ":format"
+"S-up"   = "page_up"
+"S-down" = "page_down"
+
+[keys.insert]
+"S-up"   = "page_up"
+"S-down" = "page_down"
+
+[keys.select]
+"S-up"   = "page_up"
+"S-down" = "page_down"
 ```
 
 Ce fichier permet notamment :
@@ -171,9 +180,6 @@ La section `[keys.normal]` redéfinit certains raccourcis afin de retrouver des 
 
 > [!TIP]
 > Le presse-papier système étant utilisé comme registre par défaut, la touche `d` est redéfinie pour supprimer sans copier : le contenu du presse-papier n'est ainsi pas écrasé à chaque suppression. Pour couper une sélection, il suffit de la copier (`y`) avant de la supprimer
-
-> [!NOTE]
-> Les touches `F4` et `F5` reprennent les mêmes raccourcis que ceux définis pour [Zed](/docs/applications/zed), afin de conserver des habitudes communes entre les 2 éditeurs
 
 ### Langages
 
