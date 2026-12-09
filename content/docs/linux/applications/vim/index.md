@@ -6,7 +6,7 @@ toc: true
 tags:
   - linux
 draft: false
-lastmod: 2026-10-27
+lastmod: 2026-12-09
 ---
 
 *[Vim](https://fr.wikipedia.org/wiki/Vim) est un éditeur de texte extrêmement personnalisable, que ce soit par l'ajout d'extensions, ou par la modification de son fichier de configuration, écrits dans son propre langage d'extension, le Vim script.*
@@ -103,15 +103,11 @@ silent! set mouse=              " Désactive la souris par défaut
 silent! set nobackup            " Désactive les sauvegardes automatiques
 silent! set noswapfile          " Désactive les fichiers d'échange
 
-" Mapping de base
-nnoremap <S-Tab> <C-w>w
+" Historique et marques dans le dossier de config
+silent! set viminfofile=~/.vim/.viminfo
 
 " ─── Vim complet uniquement (ignoré par vim.tiny) ────────────────────────
 if 1
-
-  " Syntaxe & types de fichiers
-  " syntax on
-  " filetype plugin indent on
 
   " Affichage
   silent! set linebreak         " Revient à la ligne sans couper les mots
@@ -122,7 +118,7 @@ if 1
   silent! set spelllang=en,fr   " Langues de la correction orthographique
 
   " Caractères invisibles (affichés avec F3)
-  let &listchars = "eol:$,space:\u00B7,tab:\u25B8\ ,trail:\u00B7"
+  let &listchars = "eol:$,space:·,tab:▸\ ,trail:·"
 
   " Forme du curseur selon le mode (insertion, normal, remplacement)
   let &t_SI = "\e[6 q"
@@ -178,6 +174,9 @@ if 1
   nnoremap <F7> <Cmd>PlugClean<CR>
   nnoremap <F8> <Cmd>PlugUpdate<CR>
 
+  " Passer d'un panneau à l'autre
+  nnoremap <S-Tab> <C-w>w
+
   " ─── plugins (vim-plug) ────────────────────────────────────────────────
 
   " Téléchargement de vim-plug si introuvable
@@ -195,9 +194,7 @@ if 1
   " Éditeur
   Plug 'jiangmiao/auto-pairs'
   Plug 'vim-scripts/VimCompletesMe'
-
-  " Plugin de commentaire natif à partir de Vim 9.1, vim-commentary sinon
-  try | packadd! comment | catch | Plug 'tpope/vim-commentary' | endtry
+  Plug 'tpope/vim-commentary'
 
   call plug#end()
 
@@ -224,6 +221,11 @@ if 1
     " Coloration syntaxique des fichiers .lpl
     autocmd BufRead,BufNewFile *.lpl setfiletype json
 
+    " Utilise shfmt pour la commande = sur les scripts shell
+    if executable('shfmt')
+      autocmd FileType sh setlocal equalprg=shfmt\ -i\ 2\ -ci\ -
+    endif
+
   augroup END
 
   " ─── config des plugins (une fois installés) ───────────────────────────
@@ -242,6 +244,9 @@ if 1
     set laststatus=2
     set noshowmode
 
+    " Auto-pairs
+    let g:AutoPairs = {'(':')', '[':']', '{':'}', '```':'```', '`':'`'}
+
   endif
 
 endif
@@ -253,13 +258,18 @@ endif
 
 La première partie du fichier ne contient que des options de base, préfixées par `silent!` pour ne pas générer d'erreur si une option n'est pas supportée. Tout le reste est placé dans un bloc `if 1` : les versions minimales de Vim (comme `vim.tiny` sous Debian), compilées sans le support des expressions, ignorent ce bloc. Le même fichier peut ainsi être utilisé par les deux versions.
 
+#### Autres réglages
+
+- l'historique et les marques (`viminfo`) sont stockés dans `~/.vim/.viminfo` plutôt qu'à la racine du dossier utilisateur
+- si `shfmt` est installé, il est utilisé par la commande `=` (et donc par `F5`) pour formater les scripts shell
+
 #### Plugins
 
 - catppuccin : applique le thème Catppuccin Mocha
 - lightline : améliore la barre de statut
-- auto-pairs : ferme automatiquement les parenthèses, crochets et guillemets
+- auto-pairs : ferme automatiquement les parenthèses, crochets, accolades et backticks (y compris les blocs de code Markdown ` ``` `)
 - VimCompletesMe : gère l'auto-complétion
-- comment : commenter/décommenter rapidement (plugin natif de Vim 9.1+, remplacé par vim-commentary sur les versions antérieures)
+- vim-commentary : commenter/décommenter rapidement
 - nohlsearch : désactive automatiquement la surbrillance des recherches (plugin natif de Vim 9.1+, ignoré s'il est absent)
 
 #### Mapping
@@ -271,5 +281,6 @@ La première partie du fichier ne contient que des options de base, préfixées 
 - F5 : effectue une indentation automatique sur l'intégralité du fichier
 - F7 : supprime les plugins non utilisés
 - F8 : lance une mise à jour des plugins
+- Shift + Tab : passe d'un panneau (split) à l'autre
 
 ![vim](vim.webp)

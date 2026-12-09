@@ -6,7 +6,7 @@ toc: true
 tags:
   - linux
 draft: true
-lastmod: 2026-09-06
+lastmod: 2026-12-09
 ---
 
 [btop](https://github.com/aristocratos/btop) (aussi appelé btop++) est un moniteur de ressources système pour le terminal. Il affiche en temps réel le CPU, la mémoire, les disques, le réseau et les processus dans une interface colorée, réactive et entièrement pilotable à la souris.
@@ -107,14 +107,17 @@ truecolor = true
 #* Graph symbol.
 graph_symbol = "braille"
 
-#* Manually set which boxes to show.
-shown_boxes = "cpu mem net"
-
 #* Process shorting.
 proc_sorting = "cpu direct"
 
+#* Filter processes tied to the Linux kernel.
+proc_filter_kernel = true
+
 #* Show cpu graph for each process.
 proc_cpu_graphs = false
+
+#* Optional filter for shown disks.
+disks_filter = "exclude=/boot /boot/firmware /proc"
 ```
 
 ## Thèmes

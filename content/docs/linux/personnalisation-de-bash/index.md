@@ -6,7 +6,7 @@ toc: true
 tags:
   - linux
 draft: false
-lastmod: 2026-10-28
+lastmod: 2026-12-09
 ---
 
 Le shell Linux sert d'interface entre l'utilisateur et le système d'exploitation. Différents shells existent, comme bash, zsh, fish... Mais **bash** étant par défaut sur la plupart des distributions Linux, c'est sur ce dernier que je vais me focaliser.
@@ -65,19 +65,6 @@ fi
 # aliases
 [[ -f ~/.bash_aliases ]] && . "$HOME/.bash_aliases"
 
-case "$(cat /etc/hostname)" in
-  jpi)
-    PS1='\[\033[01;35m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w \$\[\033[00m\] '
-    ;;
-  jsolus)
-    . "/usr/share/defaults/etc/profile.d/50-prompt.sh"
-    ;;
-  jsteam)
-    __holo_prompt_command() { return; }
-    PS1='\[\033[01;36m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w \$\[\033[00m\] '
-    ;;
-esac
-
 # prompt
 case "$TERM" in
   xterm* | rxvt*)
@@ -96,9 +83,6 @@ if ! shopt -oq posix; then
 fi
 ```
 
-> [!NOTE]
-> Le bloc `case "$(cat /etc/hostname)"` permet d'appliquer des réglages spécifiques selon la machine : un prompt d'une couleur différente pour repérer d'un coup d'œil sur quel système on se trouve (Raspberry Pi, Steam Deck), ou le chargement du prompt natif de Solus. Pensez à l'adapter avec les noms de vos propres machines
-
 ## Fichier .bash_aliases
 
 Le fichier `.bashrc` est préconfiguré pour charger un fichier personnalisé, appelé `.bash_aliases`. C'est ce dernier que nous allons créer et y ajouter nos personnalisations, notamment les aliases, qui permettent de se créer des "raccourcis" de commande, ou des fonctions. Le fichier est lu comme un script, il est donc possible d'y placer des conditions, ou des boucles.
@@ -113,7 +97,7 @@ Il est utilisable aussi bien pour votre user que pour root. Attention dans ce ca
 
 Mon fichier `.bash_aliases` se divise en plusieurs parties :
 
-- Une coloration spécifique pour certains fichiers/dossiers cachés dans les listings (`LS_COLORS`)
+- Une coloration spécifique pour certains fichiers/dossiers cachés et pour les dossiers en écriture pour tous (777) dans les listings (`LS_COLORS`)
 - Des paramètres pour la complétion (couleurs, casse ignorée, affichage immédiat des correspondances)
 - La définition de certaines variables d'environnement (langue, éditeur par défaut)
 - La gestion de sudo (alias `root` pour passer root via `sudo -s`)
@@ -134,6 +118,10 @@ hidden=".gitignore .old"
 for file in $hidden; do
   export LS_COLORS="$LS_COLORS:*$file=00;90"
 done
+unset hidden file
+
+# dossiers en 777
+export LS_COLORS="$LS_COLORS:ow=01;34;48;2;69;71;90:tw=01;34;48;2;69;71;90:st=01;34"
 
 # options
 if [[ $- == *i* ]]; then
@@ -158,24 +146,25 @@ export VISUAL=$EDITOR
 
 # ─── aliases ─────────────────────────────────────────────────────────────
 
-alias ls='ls --color=auto'                               # Ajoute la couleur
-alias l='ls -lh'                                         # Liste détaillée
-alias la='ls -lhA'                                       # Liste avec les fichiers cachés
-alias lr='ls -lLhR'                                      # Liste en récursif
-alias lra='ls -lhRA'                                     # Liste en récursif avec les fichiers cachés
-alias lrt='ls -lLhrt'                                    # Liste par date
-alias lrta='ls -lLhrtA'                                  # Liste par date avec les fichiers cachés
-alias dus='du -sh * | sort -hr'                          # Tri par taille
-alias grep='grep -i --color=auto'                        # Grep sans sensibilité à la casse
-alias zgrep='zgrep -i --color=auto'                      # Grep dans les fichiers compressés
-alias psp='ps -eaf | grep -v grep | grep'                # Chercher un process (psp <nom>)
-alias iostat='iostat -m --human'                         # iostat lisible
-alias ifc='ip -br -c addr | grep -vw lo'                 # Adresses IP (ifconfig obsolète)
-alias ssp='ss -tunlH | grep'                             # Chercher un port (ssp <port>)
-alias pubip='curl -s -4 https://ipecho.net/plain ; echo' # IP publique
-alias df='df -h -x tmpfs -x devtmpfs -x overlay'         # df sans montages inutiles
-alias halt='sudo halt -p'                                # Arrêt système
-alias reboot='sudo reboot'                               # Redémarrage
+alias ls='ls --color=auto'                                   # Ajoute la couleur
+alias l='ls -lh'                                             # Liste détaillée
+alias la='ls -lhA'                                           # Liste avec les fichiers cachés
+alias lr='ls -lLhR'                                          # Liste en récursif
+alias lra='ls -lhRA'                                         # Liste en récursif avec les fichiers cachés
+alias lrt='ls -lLhrt'                                        # Liste par date
+alias lrta='ls -lLhrtA'                                      # Liste par date avec les fichiers cachés
+alias dus='du -sh * | sort -hr'                              # Tri par taille
+alias grep='grep -i --color=auto'                            # Grep sans sensibilité à la casse
+alias zgrep='zgrep -i --color=auto'                          # Grep dans les fichiers compressés
+alias psp='ps -eaf | grep -v grep | grep'                    # Chercher un process (psp <nom>)
+alias pst='ps -o pid,etime,cmd -C'                           # Durée d'exécution d'un process (pst <nom>)
+alias iostat='iostat -m --human'                             # iostat lisible
+alias ifc='ip -br -c addr | grep -vw lo'                     # Adresses IP (ifconfig obsolète)
+alias ssp='ss -tunlH | grep'                                 # Chercher un port (ssp <port>)
+alias pubip='curl -s -4 https://ipecho.net/plain ; echo'     # IP publique
+alias df='df -h -x tmpfs -x devtmpfs -x overlay -x efivarfs' # df sans montages inutiles
+alias halt='sudo halt -p'                                    # Arrêt système
+alias reboot='sudo reboot'                                   # Redémarrage
 
 # sudo
 [[ "$EUID" -ne 0 ]] && alias root='sudo -s'
@@ -192,14 +181,14 @@ if command -v apt &>/dev/null; then
   alias upgrade='sudo apt update && sudo apt full-upgrade && sudo apt -y autoremove'
 fi
 
+# btop : top amélioré
+if command -v btop &>/dev/null; then
+  alias top='btop'
+fi
+
 # colordiff : diff avec couleur
 if command -v colordiff &>/dev/null; then
   alias diff='colordiff'
-fi
-
-# curlie : curl amélioré
-if command -v curlie &>/dev/null; then
-  alias curl='curlie'
 fi
 
 # dnf : gestionnaire de paquets rpm
@@ -210,18 +199,12 @@ fi
 
 # duf : df amélioré
 if command -v duf &>/dev/null; then
-  alias df='duf -hide special --hide-mp /boot'
+  alias duf='duf -hide special --hide-mp /boot'
 fi
 
 # dust : du amélioré
 if command -v dust &>/dev/null; then
-  alias dust='dust -rb'
-fi
-
-# eopkg : gestionnaire de paquets solus
-if command -v eopkg &>/dev/null; then
-  alias eo='sudo eopkg'
-  alias upgrade='sudo eopkg up && sudo eopkg rmo'
+  alias dus='dust -rb'
 fi
 
 # fd : find amélioré
@@ -236,17 +219,12 @@ fi
 # fzf : recherche avancée
 if command -v fzf &>/dev/null; then
   eval "$(fzf --bash)"
-  export FZF_DEFAULT_OPTS="--no-color"
+  export FZF_DEFAULT_OPTS="--color=16"
 fi
 
 # htop : top amélioré
 if command -v htop &>/dev/null; then
   alias top='htop'
-fi
-
-# ncdu : équivalent à TreeSize
-if command -v ncdu &>/dev/null; then
-  alias ncdu='ncdu --color dark'
 fi
 
 # rg : plus performant que grep
@@ -270,18 +248,8 @@ if command -v vim &>/dev/null; then
   alias vi='vim -O'
 fi
 
-# vim.tiny
-if command -v vim.tiny &>/dev/null; then
-  alias v='vim.tiny -O'
-fi
-
-# zed : éditeur de code
-if command -v zedit &>/dev/null; then
-  alias e='zedit'
-fi
-
 # zoxide : cd amélioré
-if command -v zoxide &>/dev/null; then
+if [[ "$EUID" -ne 0 ]] && command -v zoxide &>/dev/null; then
   eval "$(zoxide init bash)"
 fi
 
@@ -290,20 +258,8 @@ fi
 # cleanlog : nettoyer les logs systemd (cleanlog <jours>)
 cleanlog() { [[ -n "$1" ]] && sudo journalctl --vacuum-time="${1}"d; }
 
-# cpsave : copier un fichier ou dossier avec suffixe .old
+# cpsave : copier un fichier ou dossier avec un suffixe .old
 cpsave() { cp -Rp "$1" "${1%/}.old"; }
-
-# md5 : MD5 d'une chaîne
-md5() { printf '%s' "$1" | md5sum | cut -d' ' -f1; }
-
-# tarc/tarx : créer/extraire des archives tar.gz (avec pigz si disponible)
-if command -v pigz &>/dev/null; then
-  tarc() { for file in "$@"; do tar -I pigz -cvf "${file%/}.tar.gz" "$file"; done; }
-  tarx() { for file in "$@"; do tar -I pigz -xvf "$file"; done; }
-else
-  tarc() { for file in "$@"; do tar czvf "${file%/}.tar.gz" "$file"; done; }
-  tarx() { for file in "$@"; do tar xzvf "$file"; done; }
-fi
 
 # diskbench : tester la vitesse d'écriture disque
 diskbench() {
@@ -311,23 +267,16 @@ diskbench() {
   rm testfile
 }
 
-# gencert : obtenir un certificat Let's Encrypt
-gencert() { sudo certbot --nginx -d "$1"; }
+# md5 : MD5 d'une chaîne
+md5() { printf '%s' "$1" | md5sum | cut -d' ' -f1; }
 
-# webi : gestionnaire de paquets
-webinstall() {
-  curl -sS https://webi.sh/webi | sh
-  source "$HOME/.config/envman/PATH.env"
-}
+# tarc/tarx : créer/extraire des archives tar.gz
+tarc() { for file in "$@"; do tar czvf "${file%/}.tar.gz" "$file"; done; }
+tarx() { for file in "$@"; do tar xzvf "$file"; done; }
 
 # zipd : créer une archive zip par dossier/fichier donné
 if [[ -x /usr/bin/zip ]]; then
   zipd() { for file in "$@"; do /usr/bin/zip -r "${file%/}.zip" "$file"; done; }
-fi
-
-# convweb : convertir des fichiers png en webp
-if command -v cwebp &>/dev/null; then
-  convweb() { for file in "$@"; do cwebp -q 100 "$file" -o "${file%.*}.webp" && rm -- "$file"; done; }
 fi
 
 # ─── scripts ─────────────────────────────────────────────────────────────
@@ -340,6 +289,7 @@ if [[ -d $scripts ]]; then
     # shellcheck disable=SC2139,SC2086
     [[ -f "$scripts/$scr/$scr.sh" ]] && alias $scr="$scripts/$scr/$scr.sh"
   done
+  unset scr i scripts
 fi
 ```
 
@@ -359,6 +309,7 @@ Les aliases de base :
 | grep      | Ajoute la gestion de la couleur à grep                               |
 | zgrep     | Même chose pour zgrep (grep dans les fichiers compressés)            |
 | psp       | Suivi d'une chaîne, permet de rechercher rapidement un process       |
+| pst       | Affiche le PID et la durée d'exécution d'un process (`pst <nom>`)    |
 | iostat    | Commande iostat, mais plus lisible                                   |
 | ifc       | Utilise le programme ip (ifconfig n'existe plus sous Debian)         |
 | ssp       | Suivi d'une chaîne, permet de rechercher rapidement un port d'écoute |
@@ -368,43 +319,36 @@ Les aliases de base :
 | halt      | Permet l'arrêt de la machine et non seulement le système             |
 | reboot    | Ajoute sudo devant la commande reboot                                |
 | root      | Permet de se connecter en root via sudo                              |
-| apt       | Ajoute sudo et la commande `upgrade`                                 |
 | genkey    | Génère une clé au format ed25519 (plus sécurisé que rsa)             |
 | genkeyrsa | Génère une clé au format rsa en 4096 bits                            |
 
 Les aliases actifs uniquement dans le cas où les applications sont installées :
 
-| Commande | Description                                                                 |
-| -------- | --------------------------------------------------------------------------- |
-| diff     | Remplace la commande par colordiff (diff en couleur)                        |
-| curl     | Remplace la commande par curlie, un curl plus lisible                       |
-| df       | [duf](/docs/linux/applications/duf/) est un df amélioré                     |
-| dust     | Lance dust, la commande `du` améliorée (affichage inversé, sans barres)     |
-| fd       | Outil équivalent à find mais bien plus simple à utiliser                    |
-| fzf      | [fzf](/docs/linux/applications/fzf/) est un outil de recherche avancé       |
-| top      | Remplace la commande top par htop                                           |
-| ncdu     | [ncdu](/docs/linux/applications/ncdu/) est un équivalent de Treesize        |
-| rg       | [ripgrep](/docs/linux/applications/ripgrep/) est un `grep` récursif lisible |
-| clock    | Lance tty-clock, un petit outil pour afficher l'heure                       |
-| ufw      | [ufw](/docs/linux/applications/ufw/) est un Firewall accessible             |
-| ufws     | Affiche le status de ufw, avec les règles numérotées                        |
-| vi       | [vim](/docs/linux/applications/vim/) avec le split vertical actif           |
-| v        | vim.tiny avec le split vertical actif (version minimale de vim)             |
-| e        | Ouvre Zed (via la commande zedit), l'éditeur de code                        |
-| eo       | Ajoute sudo devant eopkg (distributions Solus)                              |
-| z        | [zoxide](/docs/linux/applications/zoxide/) est un cd intélligent            |
+| Commande | Description                                                                    |
+| -------- | ------------------------------------------------------------------------------ |
+| apt      | Ajoute sudo devant apt, et la commande `upgrade` (Debian/Ubuntu)               |
+| top      | Remplace la commande top par [btop](/docs/linux/applications/btop/) (ou htop)  |
+| diff     | Remplace la commande par colordiff (diff en couleur)                           |
+| dnf      | Ajoute sudo devant dnf, et la commande `upgrade` (Fedora)                      |
+| duf      | [duf](/docs/linux/applications/duf/) est un df amélioré                        |
+| dus      | Utilise dust, la commande `du` améliorée (affichage inversé, sans barres)      |
+| fd       | Outil équivalent à find mais bien plus simple à utiliser                       |
+| fzf      | [fzf](/docs/linux/applications/fzf/) est un outil de recherche avancé          |
+| rg       | [ripgrep](/docs/linux/applications/ripgrep/) est un `grep` récursif lisible    |
+| clock    | Lance tty-clock, un petit outil pour afficher l'heure                          |
+| ufw      | [ufw](/docs/linux/applications/ufw/) est un Firewall accessible                |
+| ufws     | Affiche le status de ufw, avec les règles numérotées                           |
+| vi       | [vim](/docs/linux/applications/vim/) avec le split vertical actif              |
+| z        | [zoxide](/docs/linux/applications/zoxide/) est un cd intelligent (hors root)   |
 
 Et enfin, les fonctions :
 
-| Commande   | Description                                                                |
-| ---------- | -------------------------------------------------------------------------- |
-| cleanlog   | Supprimer les logs systemd en spécifiant le nombre de jours                |
-| cpsave     | Créer une copie en .old d'un fichier ou d'un dossier spécifié              |
-| md5        | Calculer le hash MD5 d'une chaîne de caractères                            |
-| tarc       | Créer un tar.gz d'un ou plusieurs fichiers ou dossiers (via pigz si dispo) |
-| tarx       | Extraire un ou plusieurs tar.gz passés en paramètre (via pigz si dispo)    |
-| diskbench  | Tester la vitesse du disque courant en créant un fichier                   |
-| gencert    | Obtenir un certificat Let's Encrypt via certbot (`gencert <domaine>`)      |
-| webinstall | Installe [webi](https://webinstall.dev/), un gestionnaire de paquets       |
-| zipd       | Facilite l'utilisation de la commande zip (zip \<fichier>)                 |
-| convweb    | Convertit une ou plusieurs images passées en paramètre au format webp      |
+| Commande  | Description                                                   |
+| --------- | ------------------------------------------------------------- |
+| cleanlog  | Supprimer les logs systemd en spécifiant le nombre de jours   |
+| cpsave    | Créer une copie en .old d'un fichier ou d'un dossier spécifié |
+| diskbench | Tester la vitesse du disque courant en créant un fichier      |
+| md5       | Calculer le hash MD5 d'une chaîne de caractères               |
+| tarc      | Créer un tar.gz d'un ou plusieurs fichiers ou dossiers        |
+| tarx      | Extraire un ou plusieurs tar.gz passés en paramètre           |
+| zipd      | Facilite l'utilisation de la commande zip (zip \<fichier>)    |

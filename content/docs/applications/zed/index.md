@@ -8,7 +8,7 @@ tags:
 draft: false
 aliases:
   - /docs/macos/applications/zed/
-lastmod: 2026-10-28
+lastmod: 2026-12-09
 ---
 
 [Zed](https://zed.dev/) est un éditeur de code minimaliste, développé par les créateurs d'Atom après sa fermeture en 2022. Écrit entièrement en Rust, il a été conçu dès le départ pour offrir des performances élevées, une intégration de l'IA et une collaboration en temps réel. Disponible sur macOS et Linux (et plus récemment Windows), il se positionne comme une alternative sérieuse aux éditeurs traditionnels comme VS Code.
@@ -85,10 +85,16 @@ Je vous recommande de consulter la [documentation officielle](https://zed.dev/do
     },
 
     "default_model": {
-      "effort": "high",
+      "effort": "medium",
       "enable_thinking": true,
       "provider": "zed.dev",
-      "model": "claude-sonnet-4-6",
+      "model": "claude-opus-5-5",
+    },
+
+    "commit_message_model": {
+      "provider": "zed.dev",
+      "model": "claude-opus-5-5",
+      "enable_thinking": false
     },
 
     "inline_assistant_model": {
@@ -98,6 +104,9 @@ Je vous recommande de consulter la [documentation officielle](https://zed.dev/do
   },
 
   "agent_servers": {
+    "mistral-vibe": {
+      "type": "registry"
+    },
     "claude-acp": {
       "default_config_options": {
         "mode": "auto",
@@ -107,7 +116,8 @@ Je vous recommande de consulter la [documentation officielle](https://zed.dev/do
   },
 
   "edit_predictions": {
-    "provider": "none",
+    "allow_data_collection": "no",
+    "provider": "zed",
   },
 
   // ─── Interface ────────────────────────────────────────────────────────
@@ -189,7 +199,7 @@ Je vous recommande de consulter la [documentation officielle](https://zed.dev/do
       "formatter": {
         "external": {
           "command": "shfmt",
-          "arguments": ["-i", "2", "-ci", "-"],
+          "arguments": ["-i", "2", "-ci", "--filename", "{buffer_path}", "-"],
         },
       },
     },
@@ -223,6 +233,7 @@ Je vous recommande de consulter la [documentation officielle](https://zed.dev/do
 
   // ─── Extensions ───────────────────────────────────────────────────────
 
+  "suggest_extensions": false,
   "auto_install_extensions": {
     "catppuccin": true,
     "catppuccin-icons": true,
@@ -276,7 +287,7 @@ brew install shfmt shellcheck
   {
     "context": "Editor",
     "bindings": {
-      "f2": "workspace::ToggleVimMode",
+      "f2": "workspace::ToggleHelixMode",
       "f3": "editor::SelectAllMatches",
       "f4": "editor::ToggleComments",
       "f5": "editor::Format",

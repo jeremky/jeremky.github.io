@@ -8,7 +8,7 @@ tags:
 draft: false
 aliases:
   - /docs/macos/applications/ghostty/
-lastmod: 2026-10-27
+lastmod: 2026-12-09
 ---
 
 [Ghostty](https://ghostty.org/) est un émulateur de terminal moderne, rapide et natif sur macOS. Créé par Mitchell Hashimoto (co-fondateur de HashiCorp, l'auteur de Terraform et Vagrant), il est sorti en open source fin 2024 et a rapidement conquis la communauté des développeurs. Voici comment l'installer, le configurer et en tirer le meilleur parti.
@@ -54,15 +54,15 @@ macos-titlebar-proxy-icon = hidden
 macos-titlebar-style = transparent
 
 # window
-window-width = 160
-window-height = 40
+window-width = 120
+window-height = 30
 window-padding-x = 15
 window-padding-y = 15
 
 # appearance
 theme = Catppuccin Mocha
 unfocused-split-opacity = 1
-adjust-cell-height = 15%
+adjust-cell-height = 20%
 
 # font
 font-family = JetBrains Mono NL
@@ -78,20 +78,31 @@ copy-on-select = clipboard
 right-click-action = paste
 app-notifications = no-clipboard-copy
 
-# ─── keybinds ────────────────────────────────────────────────────────────
+# keybinds
+config-file = keybinds.ghostty
+```
+
+Les raccourcis clavier personnalisés sont placés dans un fichier séparé, chargé via l'option `config-file` :
+
+```ini {filename="~/.config/ghostty/keybinds.ghostty"}
+# ─── Ghostty keybinds ────────────────────────────────────────────────────
 
 # split pane
-keybind = ctrl+shift+D=new_split
-keybind = ctrl+shift+left=goto_split:left
-keybind = ctrl+shift+down=goto_split:bottom
-keybind = ctrl+shift+up=goto_split:top
-keybind = ctrl+shift+right=goto_split:right
+keybind = alt+D=new_split
+keybind = alt+left=goto_split:left
+keybind = alt+down=goto_split:bottom
+keybind = alt+up=goto_split:top
+keybind = alt+right=goto_split:right
 
 # resize pane
 keybind = alt+shift+left=resize_split:left,20
 keybind = alt+shift+down=resize_split:down,20
 keybind = alt+shift+up=resize_split:up,20
 keybind = alt+shift+right=resize_split:right,20
+
+# history
+keybind = shift+page_up=jump_to_prompt:-1
+keybind = shift+page_down=jump_to_prompt:1
 ```
 
 ### Options utiles
@@ -151,13 +162,14 @@ Ghostty suit les conventions macOS. Voici les raccourcis les plus utiles :
 | `Cmd + Shift + Entrée`  | Agrandir/réduire le panneau courant (zoom) |
 | `Cmd + Entrée`          | Plein écran                                |
 
-Ma configuration ajoute des raccourcis communs à Linux et macOS pour gérer les panneaux :
+Ma configuration (fichier `keybinds.ghostty`) ajoute des raccourcis communs à Linux et macOS :
 
-| Raccourci                 | Action                                          |
-| ------------------------- | ----------------------------------------------- |
-| `Ctrl + Shift + D`        | Diviser le panneau courant                      |
-| `Ctrl + Shift + Flèches`  | Naviguer entre les panneaux                     |
-| `Alt + Shift + Flèches`   | Redimensionner le panneau courant (20 cellules) |
+| Raccourci                   | Action                                             |
+| --------------------------- | -------------------------------------------------- |
+| `Alt + D`                   | Diviser le panneau courant                         |
+| `Alt + Flèches`             | Naviguer entre les panneaux                        |
+| `Alt + Shift + Flèches`     | Redimensionner le panneau courant (20 cellules)    |
+| `Shift + Pg Up` / `Pg Down` | Remonter / descendre au prompt précédent / suivant |
 
 ### Divers
 
