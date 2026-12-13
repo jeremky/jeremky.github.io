@@ -6,7 +6,7 @@ toc: true
 tags:
   - linux
 draft: false
-lastmod: 2026-05-18
+lastmod: 2026-12-13
 ---
 
 [Catppuccin](https://catppuccin.com/) fait partie des thèmes hyper complets, disponibles sur une grande liste d'applications diverses, comme des IDE, des terminaux, des navigateurs Web, etc.
@@ -81,6 +81,6 @@ Relancez btop et rendez-vous dans le menu de configuration (touche M) pour séle
 
 ### vim
 
-Je vous recommande de vous rendre à [cette page](/docs/linux/applications/vim) afin de récupérer mon fichier `vimrc`. Cette configuration permet l'installation automatique de [vim-plug](https://github.com/junegunn/vim-plug) ainsi qu'une liste de plugins, dont Catppuccin.
+Je vous recommande de vous rendre à [cette page](/docs/linux/applications/vim) afin de récupérer mon fichier `vimrc`. Cette configuration n'utilise aucun plugin : le thème Catppuccin, fourni avec les versions récentes de Vim, est téléchargé automatiquement via `curl` s'il est absent, puis appliqué avec une barre de statut assortie.
 
 ![vim](vim.webp)
