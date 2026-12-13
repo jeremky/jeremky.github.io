@@ -29,16 +29,17 @@ Le fichier `docker-compose.yml` :
 ```yml {filename="docker-compose.yml"}
 services:
   hytale:
-    image: docker.io/rxmarin/hytale-docker:latest
+    image: docker.io/hybrowse/hytale-server:latest
     container_name: hytale
     hostname: hytale
     env_file: hytale.env
     stdin_open: true
     tty: true
     volumes:
-      - /opt/containers/hytale:/server
+      - /opt/containers/hytale:/data
     ports:
       - 5520:5520/udp
+    stop_grace_period: 120s
     restart: always
 ```
 
@@ -48,19 +49,21 @@ services:
 ```yml {filename="docker-compose.yml"}
 services:
   hytale:
-    image: docker.io/rxmarin/hytale-docker:latest
+    image: docker.io/hybrowse/hytale-server:latest
     container_name: hytale
     hostname: hytale
-    user: 0:0
     env_file: hytale.env
     stdin_open: true
     tty: true
     volumes:
-      - /opt/containers/hytale:/server
+      - /opt/containers/hytale:/data
     ports:
       - 5520:5520/udp
+    stop_grace_period: 120s
     restart: always
 ```
+
+> Il peut être nécessaire de modifier les droits sur le dossier `/opt/containers/hytale` pour que le serveur puisse accéder aux fichiers
 
 {{< /tab >}}
 {{< /tabs >}}
@@ -69,13 +72,11 @@ Le fichier `hytale.env` associé :
 
 ```ini {filename="hytale.env"}
 TZ=Europe/Paris
-SERVER_PORT=5520
-AUTO_UPDATE=true
-DISABLE_SENTRY=true
-FORCE_UPDATE=false
-```
 
-> Avec ces variables, on désactive notamment la télémétrie, et on s'assure que le serveur se mettra à jour à chaque redémarrage du conteneur
+HYTALE_AUTO_DOWNLOAD=true
+HYTALE_CONFIG_SERVER_NAME=Red Heaven
+HYTALE_CONFIG_MAX_PLAYERS=10
+```
 
 ## Configuration
 
