@@ -6,7 +6,7 @@ toc: true
 tags:
   - linux
 draft: false
-lastmod: 2026-12-13
+lastmod: 2026-12-14
 ---
 
 *[Vim](https://fr.wikipedia.org/wiki/Vim) est un éditeur de texte extrêmement personnalisable, que ce soit par l'ajout d'extensions, ou par la modification de son fichier de configuration, écrits dans son propre langage d'extension, le Vim script.*
@@ -61,16 +61,16 @@ La liste est loin d'être exhaustive, mais vous avez déjà une bonne base pour 
 
 ## Fichier .vimrc
 
-Je vous partage un exemple de configuration pour vim. Ce fichier est à créer sous `~/.vim/vimrc`, ou sous `~/.config/vim/vimrc` si vous préférez respecter la norme XDG : le dossier qui contient le fichier est détecté automatiquement, et sert ensuite de dossier de configuration (historique, thème). Sur les anciennes versions de Vim qui ne prennent pas en charge `~/.config/vim`, ce dossier est ajouté au `runtimepath`.
+Je vous partage un exemple de configuration pour vim. Ce fichier est à créer sous `~/.config/vim/vimrc` (norme XDG), ou sous `~/.vim/vimrc` si vous préférez l'emplacement historique : le dossier qui contient le fichier est détecté automatiquement, et sert ensuite de dossier de configuration (historique, fichiers d'échange, dictionnaires, thème). Sur les anciennes versions de Vim qui ne prennent pas en charge `~/.config/vim`, ce dossier est ajouté au `runtimepath`.
 
 Cette configuration n'utilise **aucun plugin externe** : tout repose sur les fonctionnalités natives de Vim (complétion, commentaires, fermeture automatique des paires, barre de statut...).
 
-Le thème Catppuccin est fourni directement avec les versions récentes de Vim. Si votre version ne l'intègre pas, il est **téléchargé automatiquement** au lancement depuis le [dépôt officiel de Vim](https://github.com/vim/vim/tree/master/runtime/colors), puis placé dans le sous-dossier `colors` du dossier de configuration (`~/.vim/colors/catppuccin.vim` par exemple). Ce téléchargement n'a lieu qu'une fois, tant que le fichier est absent.
+Le thème Catppuccin est fourni directement avec les versions récentes de Vim. Si votre version ne l'intègre pas, il est **téléchargé automatiquement** au lancement depuis le [dépôt officiel de Vim](https://github.com/vim/vim/tree/master/runtime/colors), puis placé dans le sous-dossier `colors` du dossier de configuration (`~/.config/vim/colors/catppuccin.vim` par exemple). Ce téléchargement n'a lieu qu'une fois, tant que le fichier est absent.
 
 > [!IMPORTANT]
-> Le téléchargement automatique du thème nécessite la présence de `curl` sur votre machine. Sans `curl` (ou sans connexion), la configuration fonctionne quand même : Vim conserve simplement ses couleurs et sa barre de statut par défaut
+> Le téléchargement automatique du thème nécessite la présence de `curl` sur votre machine. Sans `curl` (ou sans connexion), la configuration fonctionne quand même : Vim conserve simplement ses couleurs et sa barre de statut par défaut. C'est également le cas sur la console Linux (TTY), qui ne gère pas les true colors
 
-```vim {filename="~/.vim/vimrc"}
+```vim {filename="~/.config/vim/vimrc"}
 " ─── vimrc ───────────────────────────────────────────────────────────────
 
 " Lancé en tant que 'vi', le vimrc système force 'compatible'
@@ -105,7 +105,7 @@ silent! set ttimeout            " Délai d'attente sur les codes de touches
 silent! set ttimeoutlen=50      " Supprime le délai perceptible sur Échap
 silent! set mouse=              " Désactive la souris par défaut
 silent! set nobackup            " Désactive les sauvegardes automatiques
-silent! set noswapfile          " Désactive les fichiers d'échange
+silent! set noswapfile          " Pas de fichiers d'échange pour vim.tiny
 
 " ─── Vim complet uniquement (ignoré par vim.tiny) ────────────────────────
 if 1
@@ -118,8 +118,12 @@ if 1
   if index(map(split(&runtimepath, ','), 'resolve(fnamemodify(expand(v:val), ":p:h"))'), s:vimdir) < 0
     let &runtimepath = s:vimdir . ',' . &runtimepath . ',' . s:vimdir . '/after'
   endif
-  " Historique et marques dans le dossier de config
+  " Historique, marques, dictionnaires et fichiers d'échange dans le dossier de config
+  silent! call mkdir(s:vimdir . '/spell', 'p')  " Sinon certains Vim se rabattent sur ~/.vim/spell
+  silent! call mkdir(s:vimdir . '/swap', 'p', 0700)  " Vim ne crée jamais 'directory'
   silent! let &viminfofile = s:vimdir . '/.viminfo'
+  let &directory = s:vimdir . '/swap//'
+  set swapfile                  " Récupération après crash (session SSH perdue)
 
   " Syntaxe & types de fichiers
   if !exists("g:syntax_on") | syntax enable | endif
@@ -245,7 +249,7 @@ if 1
 
   " ─── thème ─────────────────────────────────────────────────────────────
 
-  " Télécharge catppuccin si Vim ne le fournit pas (antérieur à 9.1)
+  " Télécharge catppuccin si Vim ne le fournit pas
   if empty(globpath(&runtimepath, 'colors/catppuccin.vim')) && executable('curl')
     let s:theme = s:vimdir . '/colors/catppuccin.vim'
     silent call system('curl -fsSL --connect-timeout 3 --max-time 10 --create-dirs -o '
@@ -254,7 +258,8 @@ if 1
     if v:shell_error | silent! call delete(s:theme) | endif
   endif
 
-  if !empty(globpath(&runtimepath, 'colors/catppuccin.vim'))
+  " Pas de true colors sur la console Linux
+  if $TERM !=# 'linux' && !empty(globpath(&runtimepath, 'colors/catppuccin.vim'))
 
     " Thème
     set cursorline
@@ -266,7 +271,7 @@ if 1
 
   " ─── barre de statut ───────────────────────────────────────────────────
 
-  " lettre de mode() -> [libellé, couleur], libellés de 3 lettres pour une barre stable
+  " lettre de mode() -> [libellé, couleur]
   let s:modes = {
         \ 'n': ['NOR', 'blue'],     'i': ['INS', 'green'],
         \ 'v': ['VIS', 'mauve'],    'V': ['V-L', 'mauve'],
@@ -284,8 +289,7 @@ if 1
         \ 'overlay0': '#6c7086', 'surface2': '#585b70', 'mantle': '#181825',
         \ }
 
-  " Indicateurs du buffer de la fenêtre affichée, chacun précédé d'un séparateur ;
-  " couleurs optionnelles [modifié, lecture seule] placées avant chaque indicateur
+  " Indicateurs du buffer de la fenêtre affichée, chacun précédé d'un séparateur
   function! s:Flags(sep, ...) abort
     let l:buf = winbufnr(g:statusline_winid)
     let l:hl = a:0 ? a:1 : ['', '']
@@ -303,7 +307,6 @@ if 1
 
   " Construction de la barre : mode, fichier, indicateurs | type de fichier, position
   function! StatusLine() abort
-    " Fenêtre inactive : uniquement le nom du fichier, atténué
     if g:statusline_winid != win_getid()
       return '%#StlInactive# %t' . s:Flags(' | ') . '%=%l:%v '
     endif
@@ -318,7 +321,6 @@ if 1
 
   " Colore un groupe avec les couleurs de la palette
   function! s:Hi(group, fg, bg, ...) abort
-    " Avec termguicolors, Vim en terminal lit les attributs dans cterm=, pas gui=
     let l:attr = a:0 ? a:1 : 'NONE'
     exe printf('hi %s guifg=%s guibg=%s gui=%s cterm=%s', a:group, s:c[a:fg], s:c[a:bg], l:attr, l:attr)
   endfunction
@@ -361,7 +363,7 @@ endif
 
 #### Compatibilité vim.tiny
 
-La première partie du fichier ne contient que des options de base, préfixées par `silent!` pour ne pas générer d'erreur si une option n'est pas supportée. Tout le reste est placé dans un bloc `if 1` : les versions minimales de Vim (comme `vim.tiny` sous Debian), compilées sans le support des expressions, ignorent ce bloc. Le même fichier peut ainsi être utilisé par les deux versions.
+La première partie du fichier ne contient que des options de base, préfixées par `silent!` pour ne pas générer d'erreur si une option n'est pas supportée. Tout le reste est placé dans un bloc `if 1` : les versions minimales de Vim (comme `vim.tiny` sous Debian), compilées sans le support des expressions, ignorent ce bloc. Le même fichier peut ainsi être utilisé par les deux versions. Les fichiers d'échange (swap) sont désactivés dans la première partie, et ne sont réactivés que dans le bloc `if 1` : `vim.tiny` n'en crée donc pas.
 
 #### Fonctionnalités natives
 
@@ -369,7 +371,9 @@ La première partie du fichier ne contient que des options de base, préfixées 
 - **Paires** : les parenthèses, crochets et accolades sont fermés automatiquement. Saisir le caractère fermant passe par-dessus celui déjà présent, `Retour arrière` dans une paire vide supprime les deux caractères, et `Entrée` entre `{}` ou `[]` ouvre un bloc indenté
 - **Commentaires** : plugin `comment` livré avec Vim 9.1+
 - **Recherche** : plugin `nohlsearch` livré avec Vim 9.1+, qui désactive automatiquement la surbrillance des recherches
-- **Historique** : l'historique et les marques (`viminfo`) sont stockés dans le dossier de configuration (`~/.vim/.viminfo` ou `~/.config/vim/.viminfo`) plutôt qu'à la racine du dossier utilisateur
+- **Historique** : l'historique et les marques (`viminfo`) sont stockés dans le dossier de configuration (`~/.config/vim/.viminfo` ou `~/.vim/.viminfo`) plutôt qu'à la racine du dossier utilisateur
+- **Fichiers d'échange** : ils sont activés pour pouvoir récupérer un fichier en cours d'édition après un crash (une session SSH coupée par exemple), mais rangés dans le sous-dossier `swap` du dossier de configuration plutôt qu'à côté des fichiers édités
+- **Dictionnaires** : les dictionnaires de la correction orthographique (Vim propose de télécharger celui du français à la première activation via `F1`) sont stockés dans le sous-dossier `spell` du dossier de configuration
 - **Formatage** : si `shfmt` est installé, il est utilisé par la commande `=` (et donc par `F5`) pour formater les scripts shell
 
 > [!NOTE]
