@@ -29,7 +29,7 @@ case "$1" in
     hugo version
     ;;
   "")
-    run hugo server --buildDrafts --buildFuture --navigateToChanged --openBrowser
+    run hugo server --buildDrafts --buildFuture --navigateToChanged
     ;;
   *)
     echo "Unknown Command: $1"
