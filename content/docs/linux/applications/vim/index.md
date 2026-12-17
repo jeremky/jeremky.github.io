@@ -6,7 +6,7 @@ toc: true
 tags:
   - linux
 draft: false
-lastmod: 2026-12-16
+lastmod: 2026-12-17
 ---
 
 *[Vim](https://fr.wikipedia.org/wiki/Vim) est un éditeur de texte extrêmement personnalisable, que ce soit par l'ajout d'extensions, ou par la modification de son fichier de configuration, écrits dans son propre langage d'extension, le Vim script.*
@@ -124,7 +124,7 @@ if 1
 
   " Complétion
   silent! set completeopt=menuone,noselect,popup  " Pas d'insertion auto, aperçu en popup
-  silent! set complete=.,w,b,u,t                  " Sources : buffers, fenêtres, tags
+  silent! set complete=.,w,b,u,t,o,kspell         " buffers, fenêtres, tags, omnifunc, orthographe
 
   " Caractères invisibles (affichés avec F3)
   let &listchars = "eol:$,space:\u00B7,tab:\u25B8\ ,trail:\u00B7"
@@ -143,6 +143,9 @@ if 1
 
   " Plugin de commentaire natif (Vim 9.1+)
   try | packadd! comment | catch | endtry
+
+  " Surligne brièvement le texte copié
+  try | packadd! hlyank | catch | endtry
 
   " ─── fonctions ─────────────────────────────────────────────────────────
 
@@ -167,9 +170,6 @@ if 1
 
   " ─── mapping ───────────────────────────────────────────────────────────
 
-  " Correcteur orthographique
-  nnoremap <F1> <Cmd>set spell!<CR>
-
   " Mode IDE
   nnoremap <F2> <Cmd>call ModeIDE()<CR>
 
@@ -183,6 +183,9 @@ if 1
   " Indentation automatique
   nnoremap <F5> <Cmd>call ReindentFile()<CR>
 
+  " Correcteur orthographique
+  nnoremap <F6> <Cmd>set spell!<CR>
+
   " Passer d'un panneau à l'autre
   nnoremap <S-Tab> <C-w>w
 
@@ -190,15 +193,13 @@ if 1
   inoremap <expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
   inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
 
-  " Fermeture automatique des accolades, crochets et parenthèses
-  inoremap { {}<C-g>U<Left>
-  inoremap [ []<C-g>U<Left>
-  inoremap ( ()<C-g>U<Left>
+  " ─── fermeture automatique des paires ──────────────────────────────────
 
-  " Saisir le caractère fermant passe par-dessus celui déjà présent
-  inoremap <expr> } getline('.')[col('.') - 1] ==# '}' ? "\<C-g>U\<Right>" : '}'
-  inoremap <expr> ] getline('.')[col('.') - 1] ==# ']' ? "\<C-g>U\<Right>" : ']'
-  inoremap <expr> ) getline('.')[col('.') - 1] ==# ')' ? "\<C-g>U\<Right>" : ')'
+  " Le caractère ouvrant ajoute sa paire, le caractère fermant passe par-dessus celui déjà présent
+  for [s:open, s:close] in [['{', '}'], ['[', ']'], ['(', ')']]
+    exe printf('inoremap %s %s%s<C-g>U<Left>', s:open, s:open, s:close)
+    exe printf('inoremap <expr> %s getline(".")[col(".") - 1] ==# "%s" ? "\<C-g>U\<Right>" : "%s"', s:close, s:close, s:close)
+  endfor
 
   " Retour arrière dans une paire vide supprime les deux caractères
   inoremap <expr> <BS> index(['()', '[]', '{}'], strpart(getline('.'), col('.') - 2, 2)) >= 0
@@ -254,20 +255,26 @@ if 1
 
   " lettre de mode() -> [libellé, couleur]
   let s:modes = {
-        \ 'n': ['NOR', 'blue'],     'i': ['INS', 'teal'],
-        \ 'v': ['VIS', 'mauve'],    'V': ['V-L', 'mauve'],
+        \ 'n': ['NOR', 'blue'], 'i': ['INS', 'teal'],
+        \ 'v': ['VIS', 'mauve'], 'V': ['V-L', 'mauve'],
         \ "\<C-v>": ['V-B', 'mauve'],
-        \ 's': ['SEL', 'mauve'],    'S': ['S-L', 'mauve'],
+        \ 's': ['SEL', 'mauve'], 'S': ['S-L', 'mauve'],
         \ "\<C-s>": ['S-B', 'mauve'],
-        \ 'R': ['REP', 'red'],      'c': ['CMD', 'peach'],
+        \ 'R': ['REP', 'red'], 'c': ['CMD', 'peach'],
         \ 't': ['TER', 'green'],
         \ }
 
-  " Couleurs Catppuccin Mocha
+  " Couleurs Catppuccin Mocha (uniquement celles utilisées)
   let s:c = {
-        \ 'blue': '#89b4fa', 'green': '#a6e3a1', 'teal': '#94e2d5', 'mauve': '#cba6f7', 'red': '#f38ba8',
-        \ 'peach': '#fab387', 'text': '#cdd6f4', 'subtext0': '#a6adc8',
+        \ 'blue': '#89b4fa', 'green': '#a6e3a1', 'teal': '#94e2d5', 'mauve': '#cba6f7',
+        \ 'red': '#f38ba8', 'peach': '#fab387', 'subtext0': '#a6adc8',
         \ 'overlay0': '#6c7086', 'surface2': '#585b70', 'mantle': '#181825',
+        \ }
+
+  " Groupes de la barre : nom -> couleur du texte (tous sur le fond mantle)
+  let s:groups = {
+        \ 'StlFile': 'subtext0', 'StlFlag': 'peach', 'StlRO': 'red',
+        \ 'StlInfo': 'overlay0', 'StlInactive': 'surface2',
         \ }
 
   " Construction de la barre : mode, fichier, modifié | type de fichier, position
@@ -279,14 +286,8 @@ if 1
     return '%#StlMode_' . l:color . '# ' . l:label . ' '
           \ . '%#StlFile# %t%( %#StlFlag#%m%#StlRO#%r%)'
           \ . '%#StlInfo#%='
-          \ . '%{&ff} | %{&fenc!=#""?&fenc:&enc}%( | %{&ft}%)  '
-          \ . '%#StlPos#%l:%v '
-  endfunction
-
-  " Colore un groupe avec les couleurs de la palette
-  function! s:Hi(group, fg, bg, ...) abort
-    let l:attr = a:0 ? a:1 : 'NONE'
-    exe printf('hi %s guifg=%s guibg=%s gui=%s cterm=%s', a:group, s:c[a:fg], s:c[a:bg], l:attr, l:attr)
+          \ . '%{&ff} | %{&fenc!=#""?&fenc:&enc}%( | %{&ft}%) '
+          \ . '%#StlFile#%l:%v '
   endfunction
 
   " Barre de statut minimaliste sur un fond unique
@@ -295,17 +296,13 @@ if 1
       set statusline& showmode
       return
     endif
-    set statusline=%!StatusLine()
-    set noshowmode
-    for l:color in uniq(sort(map(values(s:modes), 'v:val[1]')))
-      call s:Hi('StlMode_' . l:color, 'mantle', l:color, 'bold')
+    set statusline=%!StatusLine() noshowmode
+    for [l:group, l:fg] in items(s:groups)
+      exe printf('hi %s guifg=%s guibg=%s gui=NONE cterm=NONE', l:group, s:c[l:fg], s:c.mantle)
     endfor
-    call s:Hi('StlFile',     'subtext0', 'mantle')
-    call s:Hi('StlFlag',     'peach',    'mantle')
-    call s:Hi('StlRO',       'red',      'mantle')
-    call s:Hi('StlInfo',     'overlay0', 'mantle')
-    call s:Hi('StlPos',      'subtext0', 'mantle')
-    call s:Hi('StlInactive', 'surface2', 'mantle')
+    for l:color in uniq(sort(map(values(s:modes), 'v:val[1]')))
+      exe printf('hi StlMode_%s guifg=%s guibg=%s gui=bold cterm=bold', l:color, s:c.mantle, s:c[l:color])
+    endfor
   endfunction
 
   call s:StatusSetup()
@@ -331,14 +328,15 @@ La première partie du fichier ne contient que des options de base, préfixées 
 
 #### Fonctionnalités natives
 
-- **Complétion** : le menu de complétion pioche dans les buffers ouverts et les tags. Il s'ouvre avec `Ctrl + n`, ou automatiquement pendant la saisie une fois le mode IDE activé (`F2`, Vim 9.1+). `Tab` / `Shift + Tab` permettent de parcourir les propositions
+- **Complétion** : le menu de complétion pioche dans les buffers ouverts, les tags, la complétion propre au langage (omnifunc) et, quand la correction orthographique est active, le dictionnaire. Il s'ouvre avec `Ctrl + n`, ou automatiquement pendant la saisie une fois le mode IDE activé (`F2`, Vim 9.1+). `Tab` / `Shift + Tab` permettent de parcourir les propositions
 - **Paires** : les parenthèses, crochets et accolades sont fermés automatiquement. Saisir le caractère fermant passe par-dessus celui déjà présent, `Retour arrière` dans une paire vide supprime les deux caractères, et `Entrée` entre `{}` ou `[]` ouvre un bloc indenté
 - **Commentaires** : plugin `comment` livré avec Vim 9.1+
 - **Recherche** : plugin `nohlsearch` livré avec Vim 9.1+, qui désactive automatiquement la surbrillance des recherches
+- **Copie** : plugin `hlyank` livré avec Vim 9.1+, qui surligne brièvement le texte copié
 - **Formatage** : si `shfmt` est installé, il est utilisé par la commande `=` (et donc par `F5`) pour formater les scripts shell
 
 > [!NOTE]
-> Les plugins `comment` et `nohlsearch` sont chargés via un `try`, ils sont donc simplement ignorés sur une version de Vim antérieure à la 9.1 (`F4` sera alors inopérant)
+> Les plugins `comment`, `nohlsearch` et `hlyank` sont chargés via un `try`, ils sont donc simplement ignorés sur une version de Vim antérieure à la 9.1 (`F4` sera alors inopérant)
 
 #### Thème et barre de statut
 
@@ -350,11 +348,11 @@ Lorsque le thème Catppuccin est disponible (fourni par Vim ou téléchargé) et
 
 #### Mapping
 
-- F1 : active/désactive la correction orthographique (anglais/français)
 - F2 : bascule en mode **IDE** : prise en charge de la souris, affichage des numéros de ligne et complétion automatique pendant la saisie
 - F3 : affiche les caractères invisibles (espaces et fins de ligne)
 - F4 : commente/décommente la ligne ou la sélection (s'adapte au type de fichier)
 - F5 : effectue une indentation automatique sur l'intégralité du fichier
+- F6 : active/désactive la correction orthographique (anglais/français)
 - Shift + Tab : passe d'un panneau (split) à l'autre
 
 ![vim](vim.webp)
