@@ -6,7 +6,7 @@ toc: true
 tags:
   - linux
 draft: false
-lastmod: 2026-12-17
+lastmod: 2026-12-18
 ---
 
 *[Vim](https://fr.wikipedia.org/wiki/Vim) est un éditeur de texte extrêmement personnalisable, que ce soit par l'ajout d'extensions, ou par la modification de son fichier de configuration, écrits dans son propre langage d'extension, le Vim script.*
@@ -103,11 +103,12 @@ silent! set splitbelow          " Nouveau split horizontal en dessous
 silent! set splitright          " Nouveau split vertical à droite
 
 " Divers
+silent! set nomodeline          " Désactive les modelines
 silent! set spelllang=en,fr     " Langues de la correction orthographique
 silent! set ttimeoutlen=50      " Supprime le délai perceptible sur Échap
 silent! set ttimeout            " Délai d'attente sur les codes de touches
 silent! set nobackup            " Désactive les sauvegardes automatiques
-silent! set mouse=              " Désactive la souris par défaut
+silent! set noswapfile          " Désactive les fichiers d'échange
 
 " ─── Vim complet uniquement (ignoré par vim.tiny) ────────────────────────
 if 1
@@ -214,6 +215,9 @@ if 1
   augroup vimrc
     autocmd!
 
+    " Force la désactivation de la souris
+    autocmd VimEnter * set mouse=
+
     " Mémoriser la dernière position du curseur
     autocmd BufReadPost *
           \ if &ft !~# 'commit' && (line("'\"") > 1) && (line("'\"") <= line("$"))
@@ -307,11 +311,10 @@ if 1
 
   call s:StatusSetup()
 
+  " Configure la barre de statut au démarrage et à chaque changement de thème
   augroup statusline
     autocmd!
-    " Revérifie après un changement de thème
     autocmd ColorScheme * call s:StatusSetup()
-    " Rafraîchit immédiatement le libellé du mode (Vim 8.2.3430+)
     if exists('##ModeChanged')
       autocmd ModeChanged * redrawstatus
     endif
