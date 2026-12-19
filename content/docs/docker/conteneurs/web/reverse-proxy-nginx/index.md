@@ -177,8 +177,6 @@ Si votre conteneur pour la partie web s'appelle "nextcloud", et que votre sous d
 sudo docker restart nginx
 ```
 
-Votre application devrait maintenant être accessible !
-
 ## Particularité avec Podman
 
 Si vous utilisez Podman à la place de Docker, une modification est à effectuer dans la configuration de l'image pour éviter d'avoir aléatoirement des erreurs 502.
