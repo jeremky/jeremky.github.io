@@ -21,8 +21,8 @@ JeremKy, un passionné d'informatique et du monde libre. Je partage ici mes reto
 
 {{< cards cols="3" >}}
   {{< card icon="server" title="Hébergement" subtitle="Debian · Podman · NGINX" >}}
-  {{< card icon="terminal" title="Terminal" subtitle="Ghostty · Bash · Zsh · Vim" >}}
-  {{< card icon="pencil-alt" title="Édition" subtitle="Zed · Obsidian · Helix" >}}
+  {{< card icon="terminal" title="Terminal" subtitle="Ghostty · Bash · Zsh" >}}
+  {{< card icon="pencil-alt" title="Édition" subtitle="Zed · Vim" >}}
 {{< /cards >}}
 
 ## Où me retrouver ?
