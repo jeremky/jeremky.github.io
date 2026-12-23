@@ -121,3 +121,23 @@ proc_cpu_graphs = false
 #* Optional filter for shown disks.
 disks_filter = "exclude=/boot /boot/firmware /proc"
 ```
+
+## Thème Catppuccin
+
+Le thème [Catppuccin](https://github.com/catppuccin/btop) est disponible pour btop dans ses 4 déclinaisons : `latte` (clair), `frappe`, `macchiato` et `mocha` (sombre).
+
+Les fichiers du thème sont à placer dans le dossier `~/.config/btop/themes` (ou `$XDG_CONFIG_HOME/btop/themes` si cette variable est définie). Pour télécharger la dernière version et extraire les 4 déclinaisons directement dans ce dossier :
+
+```bash
+mkdir -p ~/.config/btop/themes
+curl -fsSL https://github.com/catppuccin/btop/releases/latest/download/themes.tar.gz \
+  | tar xz --strip-components=1 -C ~/.config/btop/themes
+```
+
+Il suffit ensuite de lancer btop, d'ouvrir le menu avec `Esc`, puis `Options`, et de choisir la déclinaison souhaitée dans `Color theme`.
+
+Le thème peut aussi être défini directement dans le fichier de configuration, en indiquant le nom du fichier sans son extension :
+
+```vim {filename=".config/btop/btop.conf"}
+color_theme = "catppuccin_mocha"
+```
