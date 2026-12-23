@@ -8,7 +8,7 @@ tags:
 draft: false
 aliases:
   - /docs/macos/applications/ghostty/
-lastmod: 2026-12-09
+lastmod: 2026-12-23
 ---
 
 [Ghostty](https://ghostty.org/) est un émulateur de terminal moderne, rapide et natif sur macOS. Créé par Mitchell Hashimoto (co-fondateur de HashiCorp, l'auteur de Terraform et Vagrant), il est sorti en open source fin 2024 et a rapidement conquis la communauté des développeurs. Voici comment l'installer, le configurer et en tirer le meilleur parti.
@@ -78,14 +78,7 @@ copy-on-select = clipboard
 right-click-action = paste
 app-notifications = no-clipboard-copy
 
-# keybinds
-config-file = keybinds.ghostty
-```
-
-Les raccourcis clavier personnalisés sont placés dans un fichier séparé, chargé via l'option `config-file` :
-
-```ini {filename="~/.config/ghostty/keybinds.ghostty"}
-# ─── Ghostty keybinds ────────────────────────────────────────────────────
+# ─── keybinds ────────────────────────────────────────────────────────────
 
 # split pane
 keybind = alt+D=new_split
@@ -162,7 +155,7 @@ Ghostty suit les conventions macOS. Voici les raccourcis les plus utiles :
 | `Cmd + Shift + Entrée`  | Agrandir/réduire le panneau courant (zoom) |
 | `Cmd + Entrée`          | Plein écran                                |
 
-Ma configuration (fichier `keybinds.ghostty`) ajoute des raccourcis communs à Linux et macOS :
+Ma configuration (section `keybinds`) ajoute des raccourcis communs à Linux et macOS :
 
 | Raccourci                   | Action                                             |
 | --------------------------- | -------------------------------------------------- |

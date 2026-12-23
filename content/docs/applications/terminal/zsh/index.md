@@ -8,7 +8,7 @@ tags:
 draft: false
 aliases:
   - /docs/macos/personnalisation-de-zsh/
-lastmod: 2026-12-09
+lastmod: 2026-12-23
 ---
 
 _[Le Z shell](https://fr.wikipedia.org/wiki/Z_Shell) ou zsh est un shell Unix
@@ -73,18 +73,23 @@ HISTFILE="$HOME/.local/share/zsh/history"
 [[ -d ${HISTFILE:h} ]] || mkdir -p "${HISTFILE:h}"
 
 # prompt
-sky='#89dceb' red='#f38ba8' blue='#89b4fa'
+sky='#89dceb' red='#f38ba8' blue='#89b4fa' maroon='#eba0ac'
 sapphire='#74c7ec' grey='#7f849c' mauve='#cba6f7'
 if [[ "$OSTYPE" == darwin* ]]; then
   PROMPT="%B%(?.%F{$sky}.%F{$red})❱ %F{$blue}%~ $ %f%b"
 else
-  PROMPT="%F{$sapphire}%n%F{$grey}@%F{$mauve}%m %F{$grey}%~ %F{$sapphire}%(!.#.$) %f"
+  if [[ "$EUID" -eq 0 ]]; then 
+    PROMPT="%F{$maroon}%n%F{$grey}@%F{$mauve}%m %F{$grey}%~ %F{$maroon}%(!.#.$) %f"
+  else
+    PROMPT="%F{$sapphire}%n%F{$grey}@%F{$mauve}%m %F{$grey}%~ %F{$sapphire}%(!.#.$) %f"
+  fi
 fi
-unset sky red blue sapphire grey mauve
+unset maroon sky red blue sapphire grey mauve
 
 # titre du terminal
-preexec() { print -Pn "\e]0;${1%% *}\a" }
-precmd()  { print -Pn "\e]0;%~\a" }
+[[ -n $SSH_CONNECTION ]] && _title_host='%n@%m: '
+preexec() { print -n "\e]0;${(%)_title_host}${1%% *}\a" }
+precmd()  { print -Pn "\e]0;${_title_host}%~\a" }
 
 # autosuggestions
 f=${HOMEBREW_PREFIX:-/usr}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
@@ -107,9 +112,25 @@ command -v dircolors &>/dev/null && eval "$(dircolors -b)"
 export LS_COLORS="${LS_COLORS:+$LS_COLORS:}di=1;38;2;137;180;250:ln=38;2;203;166;247:ex=1;38;2;166;227;161"
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}" 'ma=1;38;2;205;214;244;48;2;69;71;90'
 
+# couleurs fzf
+export FZF_DEFAULT_OPTS=" \
+  --color=bg+:#313244,bg:#1E1E2E,spinner:#F5E0DC,hl:#F38BA8 \
+  --color=fg:#CDD6F4,header:#F38BA8,info:#CBA6F7,pointer:#F5E0DC \
+  --color=marker:#B4BEFE,fg+:#CDD6F4,prompt:#CBA6F7,hl+:#F38BA8 \
+  --color=selected-bg:#45475A \
+  --color=border:#6C7086,label:#CDD6F4"
+
 # envman
 [[ -s "$HOME/.config/envman/load.sh" ]] && source "$HOME/.config/envman/load.sh"
 typeset -U path
+
+# cache des scripts d'initialisation de fzf et zoxide
+_cache_init() {
+  local bin=${commands[$1]} out="$HOME/.local/share/zsh/init-$1.zsh"
+  [[ -n $bin ]] || return
+  [[ $out -nt $bin ]] || "$@" >| "$out" 2>/dev/null
+  source "$out"
+}
 
 # aliases
 [[ -f $HOME/.zsh_aliases ]] && source "$HOME/.zsh_aliases"
@@ -166,7 +187,7 @@ Mon fichier `.zsh_aliases` se divise en plusieurs parties :
   chargés uniquement si les applications sont installées
 - Quelques fonctions, dans le cas où un simple alias est trop limitant
 - Une transformation automatique des scripts présents dans
-  `~/Documents/scripts` en aliases
+  `~/.local/scripts` en aliases
 
 Le contenu du fichier :
 
@@ -176,9 +197,10 @@ Le contenu du fichier :
 # shellcheck disable=all
 
 # variables
-export LANG=en_US.UTF-8
-export LC_ALL=en_US.UTF-8
+export LANG=fr_FR.UTF-8
+export LC_ALL=fr_FR.UTF-8
 export EDITOR=vim
+export VISUAL=vim
 export LESSHISTFILE=-
 
 # ls color
@@ -203,6 +225,9 @@ alias vi='vim -O'                                        # vim avec ouverture mu
 alias halt='sudo shutdown -h now'                        # Arrêt système
 alias reboot='sudo reboot'                               # Redémarrage
 
+# sudo
+[[ "$EUID" -ne 0 ]] && alias root='sudo -s'
+
 # ─── applications facultatives ───────────────────────────────────────────
 
 # btop : top amélioré
@@ -218,7 +243,7 @@ fi
 command -v colordiff &>/dev/null && alias diff='colordiff'
 
 # duf : affiche les filesystems
-command -v duf &>/dev/null && alias df='duf -hide special'
+command -v duf &>/dev/null && alias df='duf -hide special -hide-mp /boot'
 
 # dust : du amélioré
 command -v dust &>/dev/null && alias dus='dust -rb'
@@ -232,18 +257,12 @@ fi
 # fd : find amélioré
 if command -v fd &>/dev/null; then
   alias fd='fd -HI'
-  export FZF_DEFAULT_COMMAND='fd -HI'
+  export FZF_DEFAULT_COMMAND='fd -HI -E .git'
 fi
 
-# fzf : recherche avancée avec thème Catppuccin Mocha
+# fzf : recherche avancée
 if command -v fzf &>/dev/null; then
-  source <(fzf --zsh)
-  export FZF_DEFAULT_OPTS=" \
-    --color=bg+:#313244,bg:#1E1E2E,spinner:#F5E0DC,hl:#F38BA8 \
-    --color=fg:#CDD6F4,header:#F38BA8,info:#CBA6F7,pointer:#F5E0DC \
-    --color=marker:#B4BEFE,fg+:#CDD6F4,prompt:#CBA6F7,hl+:#F38BA8 \
-    --color=selected-bg:#45475A \
-    --color=border:#6C7086,label:#CDD6F4"
+  _cache_init fzf --zsh
 fi
 
 # homebrew : gestionnaire de paquets
@@ -255,7 +274,7 @@ if command -v brew &>/dev/null; then
 fi
 
 # ip : remplaçant d'ifconfig
-command -v ip &>/dev/null && alias ifc='ip -br -c addr | grep -vw lo'
+command -v ip &>/dev/null && alias ifc='ip -br -c addr | grep -v lo'
 
 # rg : plus performant que grep
 command -v rg &>/dev/null && alias rg='rg -i'
@@ -267,22 +286,24 @@ command -v ss &>/dev/null && alias ssp='ss -tunlH | grep'
 command -v zedit &>/dev/null && alias zed='zedit'
 
 # zoxide : cd amélioré
-command -v zoxide &>/dev/null && eval "$(zoxide init zsh)"
+command -v zoxide &>/dev/null && _cache_init zoxide init zsh
 
 # ─── fonctions ───────────────────────────────────────────────────────────
 
 # convweb : convertir des fichiers png en webp
-convweb() { for file in "$@"; do cwebp -q 100 "$file" -o "${file%.*}.webp" && rm -- "$file"; done; }
+if command -v cwebp &>/dev/null; then
+  convweb() { for file in "$@"; do cwebp -q 100 "$file" -o "${file%.*}.webp" && rm -- "$file"; done; }
+fi
 
 # cpsave : copier un fichier ou dossier avec un suffixe .old
 cpsave() { cp -Rp "$1" "${1%/}.old"; }
 
 jback() {
-  if [[ ! -z "$1" ]] && [[ ! -z "$2" ]]; then
-    rsync -ah --no-perms --progress --exclude "._*" --exclude ".DS_Store" $1/ $2/
-  else
+  if [[ -z "$1" ]] || [[ -z "$2" ]]; then
     echo "No folder specified"
+    return 1
   fi
+  rsync -ah --no-perms --stats --info=progress2 --exclude "._*" --exclude ".DS_Store" $1/ $2/
 }
 
 # rmds : supprimer récursivement les fichiers .DS_Store et ._
@@ -298,7 +319,7 @@ zipd() { for file in "$@"; do /usr/bin/zip -r "${file%/}.zip" "$file"; done; }
 # ─── scripts ─────────────────────────────────────────────────────────────
 
 # Transforme les scripts en alias
-scripts=~/Documents/scripts
+scripts=~/.local/scripts
 if [[ -d $scripts ]]; then
   for i in "$scripts"/*; do
     scr=${i##*/}
@@ -309,7 +330,7 @@ fi
 ```
 
 > [!NOTE]
-> Le dernier bloc, `scripts`, parcourt le dossier `~/Documents/scripts` et
+> Le dernier bloc, `scripts`, parcourt le dossier `~/.local/scripts` et
 > crée automatiquement un alias pour chacun d'eux, du moment qu'il respecte la
 > convention `<nom>/<nom>.sh`
 
@@ -334,6 +355,7 @@ Les aliases de base :
 | vi       | vim : vi amélioré avec ouverture multiple                         |
 | halt     | Arrête la machine (`sudo shutdown -h now`)                        |
 | reboot   | Ajoute sudo devant la commande reboot                             |
+| root     | Ouvre un shell root (`sudo -s`), absent si on est déjà root       |
 
 Les aliases actifs uniquement dans le cas où les applications sont installées :
 
@@ -343,7 +365,7 @@ Les aliases actifs uniquement dans le cas où les applications sont installées 
 | hide     | Masque un fichier ou dossier dans le Finder (macOS)                     |
 | unhide   | Rend de nouveau visible un fichier ou dossier dans le Finder (macOS)    |
 | diff     | Remplace la commande par colordiff                                      |
-| df       | Remplace la commande par duf, bien plus agréable visuellement           |
+| df       | Remplace la commande par duf (sans `/boot`), plus agréable visuellement |
 | dus      | Utilise dust avec un affichage inversé et sans barres (`-rb`)           |
 | eo       | Ajoute sudo devant eopkg, et la commande `upgrade` (Solus)              |
 | fd       | Outil équivalent à find, affichant aussi les fichiers cachés et ignorés |

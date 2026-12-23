@@ -8,7 +8,7 @@ tags:
 draft: false
 aliases:
   - /docs/macos/applications/zed/
-lastmod: 2026-12-09
+lastmod: 2026-12-23
 ---
 
 [Zed](https://zed.dev/) est un éditeur de code minimaliste, développé par les créateurs d'Atom après sa fermeture en 2022. Écrit entièrement en Rust, il a été conçu dès le départ pour offrir des performances élevées, une intégration de l'IA et une collaboration en temps réel. Disponible sur macOS et Linux (et plus récemment Windows), il se positionne comme une alternative sérieuse aux éditeurs traditionnels comme VS Code.
@@ -76,19 +76,18 @@ Je vous recommande de consulter la [documentation officielle](https://zed.dev/do
   // ─── IA ───────────────────────────────────────────────────────────────
 
   "agent": {
+    "default_model": {
+      "provider": "zed.dev",
+      "model": "claude-opus-5-5",
+      "enable_thinking": true,
+      "effort": "medium"
+    },
     "default_profile": "ask",
     "enable_feedback": false,
     "enabled": true,
     "dock": "right",
     "threads_sidebar": {
       "position": "right",
-    },
-
-    "default_model": {
-      "effort": "medium",
-      "enable_thinking": true,
-      "provider": "zed.dev",
-      "model": "claude-opus-5-5",
     },
 
     "commit_message_model": {
@@ -99,12 +98,15 @@ Je vous recommande de consulter la [documentation officielle](https://zed.dev/do
 
     "inline_assistant_model": {
       "provider": "zed.dev",
-      "model": "claude-sonnet-4-6",
+      "model": "claude-opus-5-5",
     },
   },
 
   "agent_servers": {
     "mistral-vibe": {
+      "default_config_options": {
+        "model": "mistral-5-0-nano"
+      },
       "type": "registry"
     },
     "claude-acp": {
@@ -123,12 +125,12 @@ Je vous recommande de consulter la [documentation officielle](https://zed.dev/do
   // ─── Interface ────────────────────────────────────────────────────────
 
   "theme": {
-    "mode": "dark",
+    "mode": "system",
     "light": "Catppuccin Latte",
     "dark": "Catppuccin Mocha",
   },
   "icon_theme": {
-    "mode": "dark",
+    "mode": "system",
     "light": "Catppuccin Latte",
     "dark": "Catppuccin Mocha",
   },
@@ -287,7 +289,7 @@ brew install shfmt shellcheck
   {
     "context": "Editor",
     "bindings": {
-      "f2": "workspace::ToggleHelixMode",
+      "f2": "workspace::ToggleVimMode",
       "f3": "editor::SelectAllMatches",
       "f4": "editor::ToggleComments",
       "f5": "editor::Format",

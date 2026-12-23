@@ -6,7 +6,7 @@ toc: true
 tags:
   - linux
 draft: false
-lastmod: 2026-12-09
+lastmod: 2026-12-23
 ---
 
 Le shell Linux sert d'interface entre l'utilisateur et le système d'exploitation. Différents shells existent, comme bash, zsh, fish... Mais **bash** étant par défaut sur la plupart des distributions Linux, c'est sur ce dernier que je vais me focaliser.
@@ -104,7 +104,7 @@ Mon fichier `.bash_aliases` se divise en plusieurs parties :
 - La liste des aliases de base que j'utilise
 - Des aliases supplémentaires pour des applications spécifiques, chargés uniquement si les applications sont installées
 - Quelques fonctions, dans le cas où un simple alias est trop limitant
-- Une transformation automatique des scripts présents dans `~/Documents/scripts` en aliases
+- Une transformation automatique des scripts présents dans `~/.local/scripts` en aliases
 
 Vous pouvez le récupérer directement sur Github en suivant [ce lien](https://github.com/jeremky/envbackup/blob/main/dotfiles/.bash_aliases).
 
@@ -159,7 +159,7 @@ alias zgrep='zgrep -i --color=auto'                          # Grep dans les fic
 alias psp='ps -eaf | grep -v grep | grep'                    # Chercher un process (psp <nom>)
 alias pst='ps -o pid,etime,cmd -C'                           # Durée d'exécution d'un process (pst <nom>)
 alias iostat='iostat -m --human'                             # iostat lisible
-alias ifc='ip -br -c addr | grep -vw lo'                     # Adresses IP (ifconfig obsolète)
+alias ifc='ip -br -c addr | grep -v lo'                      # Adresses IP (ifconfig obsolète)
 alias ssp='ss -tunlH | grep'                                 # Chercher un port (ssp <port>)
 alias pubip='curl -s -4 https://ipecho.net/plain ; echo'     # IP publique
 alias df='df -h -x tmpfs -x devtmpfs -x overlay -x efivarfs' # df sans montages inutiles
@@ -181,11 +181,6 @@ if command -v apt &>/dev/null; then
   alias upgrade='sudo apt update && sudo apt full-upgrade && sudo apt -y autoremove'
 fi
 
-# btop : top amélioré
-if command -v btop &>/dev/null; then
-  alias top='btop'
-fi
-
 # colordiff : diff avec couleur
 if command -v colordiff &>/dev/null; then
   alias diff='colordiff'
@@ -197,23 +192,18 @@ if command -v dnf &>/dev/null; then
   alias upgrade='sudo dnf -y upgrade && sudo dnf -y autoremove'
 fi
 
-# duf : df amélioré
-if command -v duf &>/dev/null; then
-  alias duf='duf -hide special --hide-mp /boot'
-fi
-
 # dust : du amélioré
 if command -v dust &>/dev/null; then
-  alias dus='dust -rb'
+  alias dust='dust -rb'
 fi
 
 # fd : find amélioré
 if command -v fdfind &>/dev/null; then
-  alias fd='fdfind -HI'
-  export FZF_DEFAULT_COMMAND='fdfind -HI'
+  alias fd='fdfind -HI -E .git'
+  export FZF_DEFAULT_COMMAND='fdfind -HI -E .git'
 elif command -v fd &>/dev/null; then
-  alias fd='fd -HI'
-  export FZF_DEFAULT_COMMAND='fd -HI'
+  alias fd='fd -HI -E .git'
+  export FZF_DEFAULT_COMMAND='fd -HI -E .git'
 fi
 
 # fzf : recherche avancée
@@ -225,6 +215,11 @@ fi
 # htop : top amélioré
 if command -v htop &>/dev/null; then
   alias top='htop'
+fi
+
+# ncdu : du amélioré
+if command -v ncdu &>/dev/null; then
+  alias ncdu='ncdu --color dark'
 fi
 
 # rg : plus performant que grep
@@ -267,22 +262,24 @@ diskbench() {
   rm testfile
 }
 
-# md5 : MD5 d'une chaîne
-md5() { printf '%s' "$1" | md5sum | cut -d' ' -f1; }
+# gencert : créer un certificat avec certbot
+if command -v certbot &>/dev/null; then
+  gencert() { sudo certbot certonly --standalone -d "$1"; }
+fi
 
 # tarc/tarx : créer/extraire des archives tar.gz
 tarc() { for file in "$@"; do tar czvf "${file%/}.tar.gz" "$file"; done; }
 tarx() { for file in "$@"; do tar xzvf "$file"; done; }
 
 # zipd : créer une archive zip par dossier/fichier donné
-if [[ -x /usr/bin/zip ]]; then
+if command -v zip &>/dev/null; then
   zipd() { for file in "$@"; do /usr/bin/zip -r "${file%/}.zip" "$file"; done; }
 fi
 
 # ─── scripts ─────────────────────────────────────────────────────────────
 
 # Transforme les scripts en alias
-scripts=~/Documents/scripts
+scripts=~/.local/scripts
 if [[ -d $scripts ]]; then
   for i in "$scripts"/*; do
     scr=${i##*/}
@@ -294,7 +291,7 @@ fi
 ```
 
 > [!NOTE]
-> Le dernier bloc, `scripts`, parcourt le dossier `~/Documents/scripts` et crée automatiquement un alias pour chacun d'eux, du moment qu'il respecte la convention `<nom>/<nom>.sh`
+> Le dernier bloc, `scripts`, parcourt le dossier `~/.local/scripts` et crée automatiquement un alias pour chacun d'eux, du moment qu'il respecte la convention `<nom>/<nom>.sh`
 
 Les aliases de base :
 
@@ -327,13 +324,13 @@ Les aliases actifs uniquement dans le cas où les applications sont installées 
 | Commande | Description                                                                      |
 | -------- | -------------------------------------------------------------------------------- |
 | apt      | Ajoute sudo devant apt, et la commande `upgrade` (Debian/Ubuntu)                 |
-| top      | Remplace la commande top par [btop](/docs/applications/terminal/btop/) (ou htop) |
+| top      | Remplace la commande top par htop                                                |
 | diff     | Remplace la commande par colordiff (diff en couleur)                             |
 | dnf      | Ajoute sudo devant dnf, et la commande `upgrade` (Fedora)                        |
-| duf      | [duf](/docs/applications/terminal/duf/) est un df amélioré                       |
-| dus      | Utilise dust, la commande `du` améliorée (affichage inversé, sans barres)        |
-| fd       | Outil équivalent à find mais bien plus simple à utiliser                         |
+| dust     | Lance dust, un `du` amélioré, avec un affichage inversé et sans barres           |
+| fd       | Outil équivalent à find, affichant les fichiers cachés et ignorés (hors `.git`)  |
 | fzf      | [fzf](/docs/applications/terminal/fzf/) est un outil de recherche avancé         |
+| ncdu     | [ncdu](/docs/applications/terminal/ncdu/) avec le thème sombre                   |
 | rg       | [ripgrep](/docs/applications/terminal/ripgrep/) est un `grep` récursif lisible   |
 | clock    | Lance tty-clock, un petit outil pour afficher l'heure                            |
 | ufw      | [ufw](/docs/linux/applications/ufw/) est un Firewall accessible                  |
@@ -348,7 +345,7 @@ Et enfin, les fonctions :
 | cleanlog  | Supprimer les logs systemd en spécifiant le nombre de jours   |
 | cpsave    | Créer une copie en .old d'un fichier ou d'un dossier spécifié |
 | diskbench | Tester la vitesse du disque courant en créant un fichier      |
-| md5       | Calculer le hash MD5 d'une chaîne de caractères               |
+| gencert   | Créer un certificat avec certbot (`gencert <domaine>`)        |
 | tarc      | Créer un tar.gz d'un ou plusieurs fichiers ou dossiers        |
 | tarx      | Extraire un ou plusieurs tar.gz passés en paramètre           |
 | zipd      | Facilite l'utilisation de la commande zip (zip \<fichier>)    |
