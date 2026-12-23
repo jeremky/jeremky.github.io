@@ -20,11 +20,6 @@ case "$1" in
     fi
     run hugo new "docs/${2}/index.md"
     ;;
-  push)
-    run git add -A
-    run git commit -m "Update"
-    run git push
-    ;;
   version)
     hugo version
     ;;
