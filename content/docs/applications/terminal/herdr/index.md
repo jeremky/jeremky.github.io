@@ -6,7 +6,7 @@ toc: true
 tags:
   - apps
 draft: false
-lastmod: 2026-10-16
+lastmod: 2026-12-23
 ---
 
 [Herdr](https://herdr.dev/) est un multiplexeur de terminal écrit en Rust, pensé pour travailler avec des agents IA en ligne de commande (Claude Code, Codex...). Il fonctionne directement dans votre terminal habituel, à la manière de tmux, et en reprend d'ailleurs une bonne partie des concepts : préfixe, onglets, panneaux, sessions détachables...
@@ -117,6 +117,7 @@ enabled = true
 [keys]
 prefix = "ctrl+space"
 new_workspace = "ctrl+shift+space"
+next_workspace = "ctrl+alt+space"
 
 [session]
 resume_agents_on_restore = true
@@ -129,5 +130,6 @@ Ce fichier permet notamment :
 - de copier automatiquement le texte sélectionné à la souris
 - de créer un onglet sans demander son nom, et de masquer la barre d'onglets lorsqu'il n'y en a qu'un seul
 - de masquer les barres de défilement à côté des panneaux
+- de remplacer la touche préfixe par `Ctrl + Espace`, et d'ajouter des raccourcis directs (sans préfixe) pour créer un workspace (`Ctrl + Shift + Espace`) et passer au workspace suivant (`Ctrl + Alt + Espace`)
 - d'afficher les notifications directement dans Herdr, accompagnées d'un son lorsqu'un agent change d'état
 - de relancer automatiquement les conversations des agents après un redémarrage du serveur
