@@ -6,6 +6,5 @@ linkTitle: Docs
   {{< card link="applications" title="Applications" icon="view-grid" >}}
   {{< card link="docker" title="Docker" icon="server" >}}
   {{< card link="linux" title="Linux" icon="terminal" >}}
-  {{< card link="macos" title="macOS" icon="desktop-computer" >}}
   {{< card link="reseau" title="Réseau" icon="globe" >}}
 {{< /cards >}}

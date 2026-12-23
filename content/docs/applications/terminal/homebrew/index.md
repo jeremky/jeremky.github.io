@@ -1,11 +1,13 @@
 ---
-title: "Utilisation de Homebrew"
-slug: utilisation-de-homebrew
-weight: 10
+title: "homebrew"
+slug: homebrew
+weight: 65
 toc: true
 tags:
-  - macos
+  - apps
 draft: false
+aliases:
+  - /docs/macos/utilisation-de-homebrew/
 lastmod: 2026-10-28
 ---
 

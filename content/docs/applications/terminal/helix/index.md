@@ -19,7 +19,7 @@ Sa grande force est d'embarquer nativement ce qui nécessite habituellement de n
 
 ### macOS
 
-La méthode la plus simple reste d'utiliser brew. Un article [disponible ici](/docs/macos/utilisation-de-homebrew) a été rédigé à son sujet.
+La méthode la plus simple reste d'utiliser brew. Un article [disponible ici](/docs/applications/terminal/homebrew) a été rédigé à son sujet.
 
 Une fois brew installé, lancez la commande suivante :
 
@@ -236,7 +236,7 @@ Ce fichier définit un formateur pour chaque langage, appliqué automatiquement 
 
 #### Dépendances
 
-Pour que le formatage et la reconnaissance intelligente des scripts bash fonctionnent, il est nécessaire d'installer les outils correspondants. Avec [Homebrew](/docs/macos/utilisation-de-homebrew) :
+Pour que le formatage et la reconnaissance intelligente des scripts bash fonctionnent, il est nécessaire d'installer les outils correspondants. Avec [Homebrew](/docs/applications/terminal/homebrew) :
 
 ```bash
 brew install shfmt shellcheck deno bash-language-server

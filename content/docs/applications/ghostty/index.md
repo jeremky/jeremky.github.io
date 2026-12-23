@@ -17,7 +17,7 @@ Là où des terminaux comme Hyper ou Tabby s'appuient sur Electron (et donc un m
 
 ## Installation
 
-La façon la plus simple d'installer Ghostty sur Mac est via Homebrew. S'il n'est pas encore installé sur votre machine, je vous recommande de vous rendre sur [cette page](/docs/macos/utilisation-de-homebrew).
+La façon la plus simple d'installer Ghostty sur Mac est via Homebrew. S'il n'est pas encore installé sur votre machine, je vous recommande de vous rendre sur [cette page](/docs/applications/terminal/homebrew).
 
 > si vous préférez télécharger le `.dmg`, il est disponible [ici](https://ghostty.org/download)
 

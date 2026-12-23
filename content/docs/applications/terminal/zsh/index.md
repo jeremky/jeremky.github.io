@@ -1,11 +1,13 @@
 ---
-title: "Personnalisation de Zsh"
-slug: personnalisation-de-zsh
-weight: 1
+title: "zsh"
+slug: zsh
+weight: 120
 toc: true
 tags:
-  - macos
+  - apps
 draft: false
+aliases:
+  - /docs/macos/personnalisation-de-zsh/
 lastmod: 2026-12-09
 ---
 
@@ -28,7 +30,7 @@ fonctionnement du prompt, comme son apparence, les variables d'environnement...
 ## Fichier .zprofile
 
 Le fichier `.zprofile` est lu une seule fois, à l'ouverture de la session. C'est
-ici que sont chargées les variables de [Homebrew](/docs/macos/utilisation-de-homebrew)
+ici que sont chargées les variables de [Homebrew](/docs/applications/terminal/homebrew)
 (dont `HOMEBREW_PREFIX`, utilisée ensuite par le `.zshrc`) et que le dossier
 `~/.local/bin` est ajouté au `PATH` :
 
@@ -140,7 +142,7 @@ bindkey '^[[Z'    reverse-menu-complete             # Shift+Tab
 ```
 
 Pour profiter pleinement des fonctionnalités de ce fichier, je vous suggère
-d'installer via [homebrew](/docs/macos/utilisation-de-homebrew) les éléments
+d'installer via [homebrew](/docs/applications/terminal/homebrew) les éléments
 suivants :
 
 ```bash

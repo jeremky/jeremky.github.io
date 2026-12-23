@@ -19,7 +19,7 @@ Sa particularité est de **détecter automatiquement les agents IA** lancés dan
 
 ### macOS
 
-La méthode la plus simple reste d'utiliser brew. Un article [disponible ici](/docs/macos/utilisation-de-homebrew) a été rédigé à son sujet.
+La méthode la plus simple reste d'utiliser brew. Un article [disponible ici](/docs/applications/terminal/homebrew) a été rédigé à son sujet.
 
 Une fois brew installé, lancez la commande suivante :
 

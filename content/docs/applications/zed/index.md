@@ -21,7 +21,7 @@ lastmod: 2026-12-09
 
 ## macOS
 
-La méthode la plus simple reste d'utiliser brew. Un article [disponible ici](/docs/macos/utilisation-de-homebrew) a été rédigé à son sujet.
+La méthode la plus simple reste d'utiliser brew. Un article [disponible ici](/docs/applications/terminal/homebrew) a été rédigé à son sujet.
 
 Une fois brew installé, lancez la commande suivante :
 
@@ -272,7 +272,7 @@ Le fichier a été organisé pour regrouper les paramètres :
 
 #### Dépendances
 
-Pour utiliser la reconnaissance intelligente des scripts bash, il est nécessaire d'installer certains outils. Toujours avec [Homebrew](/docs/macos/utilisation-de-homebrew) :
+Pour utiliser la reconnaissance intelligente des scripts bash, il est nécessaire d'installer certains outils. Toujours avec [Homebrew](/docs/applications/terminal/homebrew) :
 
 ```bash
 brew install shfmt shellcheck
