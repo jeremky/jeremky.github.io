@@ -1,5 +1,5 @@
 ---
-title: "Helix"
+title: "helix"
 slug: helix
 weight: 50
 toc: true

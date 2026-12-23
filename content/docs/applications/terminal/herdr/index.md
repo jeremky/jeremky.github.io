@@ -1,5 +1,5 @@
 ---
-title: "Herdr"
+title: "herdr"
 slug: herdr
 weight: 60
 toc: true
