@@ -1,7 +1,7 @@
 ---
 title: "Docker Compose"
 slug: docker-compose
-weight: 2
+weight: 20
 toc: true
 tags:
   - docker

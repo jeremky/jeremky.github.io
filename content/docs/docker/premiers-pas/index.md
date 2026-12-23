@@ -1,7 +1,7 @@
 ---
 title: "Premiers pas"
 slug: premiers-pas
-weight: 1
+weight: 10
 toc: true
 tags:
   - docker

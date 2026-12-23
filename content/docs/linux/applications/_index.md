@@ -1,6 +1,6 @@
 ---
 linkTitle: Applications
-weight: 100
+weight: 1
 ---
 
 {{< explorer >}}

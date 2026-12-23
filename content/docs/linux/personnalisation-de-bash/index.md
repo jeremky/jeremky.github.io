@@ -1,7 +1,7 @@
 ---
 title: "Personnalisation de Bash"
 slug: personnalisation-de-bash
-weight: 1
+weight: 10
 toc: true
 tags:
   - linux
