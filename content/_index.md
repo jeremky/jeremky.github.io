@@ -38,7 +38,7 @@ layout: "hextra-home"
 
   {{< hextra/feature-card
     title="Applications"
-    subtitle="Zed, Ghostty… Différentes applications multi plateforme pour augmenter votre productivité."
+    subtitle="Terminal, Zed, Ghostty… Différentes applications multi plateforme pour augmenter votre productivité."
     link="/docs/applications"
     icon="pencil"
   >}}
