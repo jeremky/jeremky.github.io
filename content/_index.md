@@ -31,7 +31,7 @@ layout: "hextra-home"
 
   {{< hextra/feature-card
     title="Administration Linux"
-    subtitle="Bash, Vim, SSH… Des outils et des configurations pour améliorer votre productivité en ligne de commande."
+    subtitle="Bash, SSH, UFW… Des outils et des configurations pour améliorer votre productivité en ligne de commande."
     link="/docs/linux"
     icon="terminal"
   >}}
