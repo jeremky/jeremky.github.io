@@ -1,7 +1,7 @@
 ---
 title: "Configuration de ufw"
 slug: configuration-de-ufw
-weight: 40
+weight: 10
 toc: true
 tags:
   - linux

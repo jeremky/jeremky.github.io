@@ -1,7 +1,7 @@
 ---
 title: "Sécurisation de SSH"
 slug: securisation-de-ssh
-weight: 30
+weight: 40
 toc: true
 tags:
   - linux
