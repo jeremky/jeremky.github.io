@@ -157,7 +157,7 @@ enable = true
 
 Ce fichier permet notamment :
 
-- d'utiliser le thème [Catppuccin](/docs/linux/theme-catppuccin) (embarqué nativement dans Helix)
+- d'utiliser le thème Catppuccin (embarqué nativement dans Helix)
 - d'utiliser le presse-papier système pour copier/coller (`default-yank-register = "+"`)
 - de mettre en évidence la ligne courante et de colorer la barre de statut selon le mode actif
 - d'adapter la forme du curseur en fonction du mode (barre en insertion, souligné en sélection)

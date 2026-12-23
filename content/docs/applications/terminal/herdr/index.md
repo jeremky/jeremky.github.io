@@ -127,7 +127,7 @@ resume_agents_on_restore = true
 Ce fichier permet notamment :
 
 - de désactiver l'assistant de premier lancement ainsi que la vérification des mises à jour
-- d'utiliser le thème [Catppuccin](/docs/linux/theme-catppuccin) (embarqué nativement dans Herdr)
+- d'utiliser le thème Catppuccin (embarqué nativement dans Herdr)
 - de copier automatiquement le texte sélectionné à la souris
 - de créer un onglet sans demander son nom, et de masquer la barre d'onglets lorsqu'il n'y en a qu'un seul
 - de masquer les barres de défilement à côté des panneaux

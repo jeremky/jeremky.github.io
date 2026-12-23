@@ -58,7 +58,7 @@ if [[ -f /usr/bin/fzf ]]; then
 fi
 ```
 
-- Pour utiliser le thème [Catppuccin Mocha](/docs/linux/theme-catppuccin) :
+- Pour utiliser le thème Catppuccin Mocha :
 
 ```bash
 if [[ -f /usr/bin/fzf ]]; then
