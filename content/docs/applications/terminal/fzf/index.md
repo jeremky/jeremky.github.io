@@ -6,8 +6,6 @@ toc: true
 tags:
   - apps
 draft: false
-aliases:
-  - /docs/linux/applications/fzf/
 lastmod: 2026-05-29
 ---
 

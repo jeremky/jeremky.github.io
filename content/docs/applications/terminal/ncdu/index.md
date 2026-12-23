@@ -6,8 +6,6 @@ toc: true
 tags:
   - apps
 draft: false
-aliases:
-  - /docs/linux/applications/ncdu/
 lastmod: 2026-06-03
 ---
 

@@ -6,8 +6,6 @@ toc: true
 tags:
   - apps
 draft: false
-aliases:
-  - /docs/linux/applications/zoxide/
 lastmod: 2026-05-29
 ---
 

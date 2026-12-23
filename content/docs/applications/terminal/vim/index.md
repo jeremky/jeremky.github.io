@@ -6,8 +6,6 @@ toc: true
 tags:
   - apps
 draft: false
-aliases:
-  - /docs/linux/applications/vim/
 lastmod: 2026-12-23
 ---
 

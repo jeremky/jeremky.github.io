@@ -6,8 +6,6 @@ toc: true
 tags:
   - apps
 draft: false
-aliases:
-  - /docs/linux/applications/btop/
 lastmod: 2026-12-23
 ---
 

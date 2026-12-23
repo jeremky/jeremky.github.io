@@ -6,8 +6,6 @@ toc: true
 tags:
   - apps
 draft: false
-aliases:
-  - /docs/linux/applications/ripgrep/
 lastmod: 2026-08-22
 ---
 

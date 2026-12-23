@@ -6,8 +6,6 @@ toc: true
 tags:
   - apps
 draft: false
-aliases:
-  - /docs/macos/utilisation-de-homebrew/
 lastmod: 2026-10-28
 ---
 

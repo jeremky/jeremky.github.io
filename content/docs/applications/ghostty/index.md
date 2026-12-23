@@ -6,8 +6,6 @@ toc: true
 tags:
   - apps
 draft: false
-aliases:
-  - /docs/macos/applications/ghostty/
 lastmod: 2026-12-23
 ---
 

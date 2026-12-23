@@ -333,7 +333,7 @@ Les aliases actifs uniquement dans le cas où les applications sont installées 
 | ncdu     | [ncdu](/docs/applications/terminal/ncdu/) avec le thème sombre                   |
 | rg       | [ripgrep](/docs/applications/terminal/ripgrep/) est un `grep` récursif lisible   |
 | clock    | Lance tty-clock, un petit outil pour afficher l'heure                            |
-| ufw      | [ufw](/docs/linux/applications/ufw/) est un Firewall accessible                  |
+| ufw      | [ufw](/docs/linux/configuration-de-ufw/) est un Firewall accessible              |
 | ufws     | Affiche le status de ufw, avec les règles numérotées                             |
 | vi       | [vim](/docs/applications/terminal/vim/) avec le split vertical actif             |
 | z        | [zoxide](/docs/applications/terminal/zoxide/) est un cd intelligent (hors root)  |
