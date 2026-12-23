@@ -324,22 +324,22 @@ Les aliases de base :
 
 Les aliases actifs uniquement dans le cas où les applications sont installées :
 
-| Commande | Description                                                                    |
-| -------- | ------------------------------------------------------------------------------ |
-| apt      | Ajoute sudo devant apt, et la commande `upgrade` (Debian/Ubuntu)               |
-| top      | Remplace la commande top par [btop](/docs/linux/applications/btop/) (ou htop)  |
-| diff     | Remplace la commande par colordiff (diff en couleur)                           |
-| dnf      | Ajoute sudo devant dnf, et la commande `upgrade` (Fedora)                      |
-| duf      | [duf](/docs/linux/applications/duf/) est un df amélioré                        |
-| dus      | Utilise dust, la commande `du` améliorée (affichage inversé, sans barres)      |
-| fd       | Outil équivalent à find mais bien plus simple à utiliser                       |
-| fzf      | [fzf](/docs/linux/applications/fzf/) est un outil de recherche avancé          |
-| rg       | [ripgrep](/docs/linux/applications/ripgrep/) est un `grep` récursif lisible    |
-| clock    | Lance tty-clock, un petit outil pour afficher l'heure                          |
-| ufw      | [ufw](/docs/linux/applications/ufw/) est un Firewall accessible                |
-| ufws     | Affiche le status de ufw, avec les règles numérotées                           |
-| vi       | [vim](/docs/linux/applications/vim/) avec le split vertical actif              |
-| z        | [zoxide](/docs/linux/applications/zoxide/) est un cd intelligent (hors root)   |
+| Commande | Description                                                                      |
+| -------- | -------------------------------------------------------------------------------- |
+| apt      | Ajoute sudo devant apt, et la commande `upgrade` (Debian/Ubuntu)                 |
+| top      | Remplace la commande top par [btop](/docs/applications/terminal/btop/) (ou htop) |
+| diff     | Remplace la commande par colordiff (diff en couleur)                             |
+| dnf      | Ajoute sudo devant dnf, et la commande `upgrade` (Fedora)                        |
+| duf      | [duf](/docs/applications/terminal/duf/) est un df amélioré                       |
+| dus      | Utilise dust, la commande `du` améliorée (affichage inversé, sans barres)        |
+| fd       | Outil équivalent à find mais bien plus simple à utiliser                         |
+| fzf      | [fzf](/docs/applications/terminal/fzf/) est un outil de recherche avancé         |
+| rg       | [ripgrep](/docs/applications/terminal/ripgrep/) est un `grep` récursif lisible   |
+| clock    | Lance tty-clock, un petit outil pour afficher l'heure                            |
+| ufw      | [ufw](/docs/linux/applications/ufw/) est un Firewall accessible                  |
+| ufws     | Affiche le status de ufw, avec les règles numérotées                             |
+| vi       | [vim](/docs/applications/terminal/vim/) avec le split vertical actif             |
+| z        | [zoxide](/docs/applications/terminal/zoxide/) est un cd intelligent (hors root)  |
 
 Et enfin, les fonctions :
 

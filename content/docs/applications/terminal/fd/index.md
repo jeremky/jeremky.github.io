@@ -4,8 +4,10 @@ slug: fd
 weight: 15
 toc: true
 tags:
-  - linux
+  - apps
 draft: false
+aliases:
+  - /docs/linux/applications/fd/
 lastmod: 2026-08-16
 ---
 
@@ -100,7 +102,7 @@ fd -e sh
 
 ## Utilisation avec fzf
 
-`fd` est souvent utilisé comme moteur de recherche pour [fzf](/docs/linux/applications/fzf), en remplacement de la commande `find` utilisée par défaut. Il suffit de définir la variable d'environnement suivante, par exemple dans son `.bashrc` ou `.zshrc` :
+`fd` est souvent utilisé comme moteur de recherche pour [fzf](/docs/applications/terminal/fzf), en remplacement de la commande `find` utilisée par défaut. Il suffit de définir la variable d'environnement suivante, par exemple dans son `.bashrc` ou `.zshrc` :
 
 ```bash
 export FZF_DEFAULT_COMMAND='fd'

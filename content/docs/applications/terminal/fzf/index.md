@@ -4,8 +4,10 @@ slug: fzf
 weight: 20
 toc: true
 tags:
-  - linux
+  - apps
 draft: false
+aliases:
+  - /docs/linux/applications/fzf/
 lastmod: 2026-05-29
 ---
 

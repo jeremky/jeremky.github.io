@@ -9,7 +9,7 @@ draft: false
 lastmod: 2026-11-30
 ---
 
-[Herdr App](https://herdr.dev/) est la version graphique de [Herdr](/docs/applications/herdr). Il s'agit d'une application native (macOS, Linux et Windows), elle aussi pensée pour faire tourner des agents IA en ligne de commande (Claude Code, Codex...), mais dans sa propre fenêtre plutôt qu'à l'intérieur de votre terminal.
+[Herdr App](https://herdr.dev/) est la version graphique de [Herdr](/docs/applications/terminal/herdr). Il s'agit d'une application native (macOS, Linux et Windows), elle aussi pensée pour faire tourner des agents IA en ligne de commande (Claude Code, Codex...), mais dans sa propre fenêtre plutôt qu'à l'intérieur de votre terminal.
 
 On y retrouve les mêmes principes que la version terminal : une barre latérale listant vos espaces de travail, des onglets, des panneaux, et surtout **l'état de chaque agent affiché en temps réel** (en cours de travail, en attente d'une réponse, ou terminé).
 

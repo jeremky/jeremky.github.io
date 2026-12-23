@@ -1,11 +1,13 @@
 ---
 title: "zoxide"
 slug: zoxide
-weight: 90
+weight: 110
 toc: true
 tags:
-  - linux
+  - apps
 draft: false
+aliases:
+  - /docs/linux/applications/zoxide/
 lastmod: 2026-05-29
 ---
 
@@ -55,7 +57,7 @@ source ~/.bashrc
 ![zoxide](zoxide.webp)
 
 > [!IMPORTANT]
-> Il est nécessaire que [fzf](/docs/linux/applications/fzf) soit installé pour bénéficier de l'interface interactive avec `zi`. Sans lui, zoxide se rabattra sur une sélection basique
+> Il est nécessaire que [fzf](/docs/applications/terminal/fzf) soit installé pour bénéficier de l'interface interactive avec `zi`. Sans lui, zoxide se rabattra sur une sélection basique
 
 ## Alimenter la base de données
 

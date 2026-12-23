@@ -1,11 +1,13 @@
 ---
 title: "ncdu"
 slug: ncdu
-weight: 30
+weight: 72
 toc: true
 tags:
-  - linux
+  - apps
 draft: false
+aliases:
+  - /docs/linux/applications/ncdu/
 lastmod: 2026-06-03
 ---
 

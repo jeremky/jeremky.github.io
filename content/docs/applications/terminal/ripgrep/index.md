@@ -1,11 +1,13 @@
 ---
 title: "ripgrep"
 slug: ripgrep
-weight: 35
+weight: 76
 toc: true
 tags:
-  - linux
+  - apps
 draft: false
+aliases:
+  - /docs/linux/applications/ripgrep/
 lastmod: 2026-08-22
 ---
 

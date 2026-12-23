@@ -6,6 +6,8 @@ toc: true
 tags:
   - apps
 draft: false
+aliases:
+  - /docs/applications/herdr/
 lastmod: 2026-10-16
 ---
 

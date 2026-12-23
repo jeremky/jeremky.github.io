@@ -308,7 +308,7 @@ brew install shfmt shellcheck
 ]
 ```
 
-Passant régulièrement de Zed version Mac à version Windows, j'ai tenté d'adapter des raccourcis pour les rendre communs aux 2 plateformes (`F1` pour exécuter une commande par exemple). Je me suis également basé sur certains raccourcis que j'utilise sous [Vim](/docs/linux/applications/vim).
+Passant régulièrement de Zed version Mac à version Windows, j'ai tenté d'adapter des raccourcis pour les rendre communs aux 2 plateformes (`F1` pour exécuter une commande par exemple). Je me suis également basé sur certains raccourcis que j'utilise sous [Vim](/docs/applications/terminal/vim).
 
 ### Snippets Markdown
 

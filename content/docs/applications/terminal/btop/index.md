@@ -1,11 +1,13 @@
 ---
 title: "btop"
 slug: btop
-weight: 33
+weight: 5
 toc: true
 tags:
-  - linux
+  - apps
 draft: true
+aliases:
+  - /docs/linux/applications/btop/
 lastmod: 2026-12-09
 ---
 

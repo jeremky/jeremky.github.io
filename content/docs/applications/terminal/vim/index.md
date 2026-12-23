@@ -4,8 +4,10 @@ slug: vim
 weight: 80
 toc: true
 tags:
-  - linux
+  - apps
 draft: false
+aliases:
+  - /docs/linux/applications/vim/
 lastmod: 2026-12-18
 ---
 

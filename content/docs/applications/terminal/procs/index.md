@@ -1,11 +1,13 @@
 ---
 title: "procs"
 slug: procs
-weight: 32
+weight: 74
 toc: true
 tags:
-  - linux
+  - apps
 draft: true
+aliases:
+  - /docs/linux/applications/procs/
 lastmod: 2026-08-30
 ---
 

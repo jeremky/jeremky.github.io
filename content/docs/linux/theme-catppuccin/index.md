@@ -81,6 +81,6 @@ Relancez btop et rendez-vous dans le menu de configuration (touche M) pour séle
 
 ### vim
 
-Je vous recommande de vous rendre à [cette page](/docs/linux/applications/vim) afin de récupérer mon fichier `vimrc`. Cette configuration n'utilise aucun plugin : le thème Catppuccin, fourni avec les versions récentes de Vim, est téléchargé automatiquement via `curl` s'il est absent, puis appliqué avec une barre de statut assortie.
+Je vous recommande de vous rendre à [cette page](/docs/applications/terminal/vim) afin de récupérer mon fichier `vimrc`. Cette configuration n'utilise aucun plugin : le thème Catppuccin, fourni avec les versions récentes de Vim, est téléchargé automatiquement via `curl` s'il est absent, puis appliqué avec une barre de statut assortie.
 
 ![vim](vim.webp)

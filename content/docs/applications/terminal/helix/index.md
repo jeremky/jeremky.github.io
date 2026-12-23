@@ -6,12 +6,14 @@ toc: true
 tags:
   - apps
 draft: false
+aliases:
+  - /docs/applications/helix/
 lastmod: 2026-10-28
 ---
 
 [Helix](https://helix-editor.com/) est un éditeur de texte modal fonctionnant dans le terminal, écrit en Rust. Inspiré de Vim et surtout de [Kakoune](https://kakoune.org/), il se distingue par son approche **sélection → action** : là où Vim attend une action puis un mouvement (`dw`), Helix sélectionne d'abord le texte (`w`) puis applique l'action (`d`). Le résultat de chaque commande est ainsi visible avant d'être exécuté.
 
-Sa grande force est d'embarquer nativement ce qui nécessite habituellement de nombreux plugins sous [Vim](/docs/linux/applications/vim) : coloration syntaxique via Tree-sitter, support du LSP (autocomplétion, diagnostics, navigation dans le code), multi-curseurs, sélecteur de fichiers flou... Le tout sans aucune configuration préalable.
+Sa grande force est d'embarquer nativement ce qui nécessite habituellement de nombreux plugins sous [Vim](/docs/applications/terminal/vim) : coloration syntaxique via Tree-sitter, support du LSP (autocomplétion, diagnostics, navigation dans le code), multi-curseurs, sélecteur de fichiers flou... Le tout sans aucune configuration préalable.
 
 ## Installation
 
@@ -165,7 +167,7 @@ Ce fichier permet notamment :
 
 ### Raccourcis clavier
 
-La section `[keys.normal]` redéfinit certains raccourcis afin de retrouver des habitudes héritées de [Vim](/docs/linux/applications/vim) :
+La section `[keys.normal]` redéfinit certains raccourcis afin de retrouver des habitudes héritées de [Vim](/docs/applications/terminal/vim) :
 
 | Raccourci | Action                                              |
 | --------- | --------------------------------------------------- |

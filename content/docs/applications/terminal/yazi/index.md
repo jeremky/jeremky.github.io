@@ -6,12 +6,14 @@ toc: true
 tags:
   - apps
 draft: false
+aliases:
+  - /docs/applications/yazi/
 lastmod: 2026-12-05
 ---
 
 [Yazi](https://yazi-rs.github.io/) est un gestionnaire de fichiers fonctionnant dans le terminal, écrit en Rust. Entièrement asynchrone, il reste fluide même dans des dossiers contenant des milliers de fichiers : les opérations lourdes (copies, calcul de tailles, génération d'aperçus...) s'exécutent en arrière-plan sans jamais bloquer l'interface.
 
-Son interface se compose de 3 colonnes : le dossier parent, le dossier courant, et un **aperçu** de l'élément sélectionné. Et c'est là sa grande force : Yazi est capable d'afficher le contenu des fichiers texte (avec coloration syntaxique), des images, des vidéos, des PDF ou encore des archives, directement dans le terminal. Les déplacements reprennent quant à eux les touches de [Vim](/docs/linux/applications/vim) (`h` `j` `k` `l`).
+Son interface se compose de 3 colonnes : le dossier parent, le dossier courant, et un **aperçu** de l'élément sélectionné. Et c'est là sa grande force : Yazi est capable d'afficher le contenu des fichiers texte (avec coloration syntaxique), des images, des vidéos, des PDF ou encore des archives, directement dans le terminal. Les déplacements reprennent quant à eux les touches de [Vim](/docs/applications/terminal/vim) (`h` `j` `k` `l`).
 
 ## Installation
 
@@ -44,15 +46,15 @@ sudo eopkg install yazi
 
 Pour profiter de l'ensemble des fonctionnalités (aperçus, recherche...), Yazi s'appuie sur plusieurs outils externes :
 
-| Outil                                                                           | Utilité                                     |
-| ------------------------------------------------------------------------------- | ------------------------------------------- |
-| `ffmpeg`                                                                        | Aperçu des vidéos                           |
-| `poppler`                                                                       | Aperçu des PDF                              |
-| `7zip`                                                                          | Aperçu et extraction des archives           |
-| `jq`                                                                            | Aperçu des fichiers JSON                    |
-| `imagemagick`                                                                   | Aperçu des polices, images HEIC, JPEG XL... |
-| [fd](/docs/linux/applications/fd) / [ripgrep](/docs/linux/applications/ripgrep) | Recherche de fichiers par nom / par contenu |
-| [fzf](/docs/linux/applications/fzf) / [zoxide](/docs/linux/applications/zoxide) | Navigation rapide entre les dossiers        |
+| Outil                                                                                 | Utilité                                     |
+| ------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `ffmpeg`                                                                              | Aperçu des vidéos                           |
+| `poppler`                                                                             | Aperçu des PDF                              |
+| `7zip`                                                                                | Aperçu et extraction des archives           |
+| `jq`                                                                                  | Aperçu des fichiers JSON                    |
+| `imagemagick`                                                                         | Aperçu des polices, images HEIC, JPEG XL... |
+| [fd](/docs/applications/terminal/fd) / [ripgrep](/docs/applications/terminal/ripgrep) | Recherche de fichiers par nom / par contenu |
+| [fzf](/docs/applications/terminal/fzf) / [zoxide](/docs/applications/terminal/zoxide) | Navigation rapide entre les dossiers        |
 
 > [!NOTE]
 > L'affichage des icônes nécessite une [Nerd Font](https://www.nerdfonts.com/). Pour l'aperçu des images, privilégiez un terminal compatible avec un protocole graphique, comme [Ghostty](/docs/applications/ghostty)

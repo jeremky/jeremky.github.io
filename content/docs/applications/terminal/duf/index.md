@@ -4,8 +4,10 @@ slug: duf
 weight: 10
 toc: true
 tags:
-  - linux
+  - apps
 draft: false
+aliases:
+  - /docs/linux/applications/duf/
 lastmod: 2026-06-12
 ---
 
