@@ -8,7 +8,7 @@ tags:
 draft: false
 aliases:
   - /docs/linux/applications/vim/
-lastmod: 2026-12-18
+lastmod: 2026-12-23
 ---
 
 *[Vim](https://fr.wikipedia.org/wiki/Vim) est un éditeur de texte extrêmement personnalisable, que ce soit par l'ajout d'extensions, ou par la modification de son fichier de configuration, écrits dans son propre langage d'extension, le Vim script.*
@@ -168,6 +168,11 @@ if 1
   function! ReindentFile()
     let l:view = winsaveview()
     keepjumps normal! gg=G
+    if !empty(&equalprg) && v:shell_error
+      let l:err = getline(1)
+      silent undo
+      echohl ErrorMsg | echomsg l:err | echohl None
+    endif
     call winrestview(l:view)
   endfunction
 
@@ -338,7 +343,7 @@ La première partie du fichier ne contient que des options de base, préfixées 
 - **Commentaires** : plugin `comment` livré avec Vim 9.1+
 - **Recherche** : plugin `nohlsearch` livré avec Vim 9.1+, qui désactive automatiquement la surbrillance des recherches
 - **Copie** : plugin `hlyank` livré avec Vim 9.1+, qui surligne brièvement le texte copié
-- **Formatage** : si `shfmt` est installé, il est utilisé par la commande `=` (et donc par `F5`) pour formater les scripts shell
+- **Formatage** : si `shfmt` est installé, il est utilisé par la commande `=` (et donc par `F5`) pour formater les scripts shell. En cas d'erreur de syntaxe, `F5` annule la modification et affiche le message d'erreur de `shfmt` au lieu de remplacer le contenu du fichier
 
 > [!NOTE]
 > Les plugins `comment`, `nohlsearch` et `hlyank` sont chargés via un `try`, ils sont donc simplement ignorés sur une version de Vim antérieure à la 9.1 (`F4` sera alors inopérant)
