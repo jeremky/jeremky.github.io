@@ -11,6 +11,8 @@ lastmod: 2026-12-23
 
 [Herdr](https://herdr.dev/) est un multiplexeur de terminal écrit en Rust, pensé pour travailler avec des agents IA en ligne de commande (Claude Code, Codex...). Il fonctionne directement dans votre terminal habituel, à la manière de tmux, et en reprend d'ailleurs une bonne partie des concepts : préfixe, onglets, panneaux, sessions détachables...
 
+![herdr](herdr.webp)
+
 Sa particularité est de **détecter automatiquement les agents IA** lancés dans ses panneaux et d'afficher leur état en temps réel dans une barre latérale : en cours de travail, en attente d'une réponse, ou terminé. Pratique pour faire tourner plusieurs agents en parallèle sans devoir passer son temps à vérifier chaque onglet.
 
 ## Installation
