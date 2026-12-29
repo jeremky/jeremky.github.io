@@ -11,6 +11,8 @@ lastmod: 2026-12-23
 
 [btop](https://github.com/aristocratos/btop) (aussi appelé btop++) est un moniteur de ressources système pour le terminal. Il affiche en temps réel le CPU, la mémoire, les disques, le réseau et les processus dans une interface colorée, réactive et entièrement pilotable à la souris.
 
+![btop](btop.webp)
+
 ## Installation
 
 | Distribution  | Commande                |
